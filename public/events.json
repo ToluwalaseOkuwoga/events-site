@@ -5,52 +5,58 @@
     "time": "18:00",
     "location": "The Hoffman Agency, London",
     "description": "What is it really like to search for a job in comms in 2026? From changing employer expectations and AI to applications, interviews and the pressure to stand out.",
-    "link": "",
-    "linkText": "Get tickets"
+    "image": "/images/events/card-jobmarket.png",
+    "recap": "/whataboutthejobmarket",
+    "link": ""
   },
   {
     "title": "#WhataboutIMC",
     "date": "2025-07-24",
     "time": "18:00",
-    "location": "London",
+    "location": "BT Group, London",
     "description": "The communications industry faces a pivotal question: are we witnessing the end of specialist agencies?",
-    "link": "",
-    "linkText": "Get tickets"
+    "image": "/images/events/card-imc.png",
+    "recap": "/whataboutimc",
+    "link": ""
   },
   {
     "title": "#WhataboutDEI",
     "date": "2025-04-30",
-    "time": "18:00",
-    "location": "Golin, London",
+    "time": "18:00 – 22:00",
+    "location": "Golin, 99 Clifton Street, London",
     "description": "In partnership with Golin: was DEI ever a genuine commitment, or merely a PR play?",
-    "link": "",
-    "linkText": "Get tickets"
+    "image": "/images/events/card-dei.png",
+    "recap": "/whataboutdei",
+    "link": "https://www.eventbrite.co.uk/e/whatabout-dei-was-it-just-a-pr-stunt-tickets-1290239484029"
   },
   {
     "title": "#WhataboutNewspapers",
     "date": "2024-11-20",
-    "time": "18:00",
-    "location": "London",
+    "time": "18:00 – 22:20",
+    "location": "Milltown Partners, London",
     "description": "In collaboration with global reputation and policy advisory firm Milltown Partners, on the current and future state of newspapers.",
-    "link": "",
-    "linkText": "Get tickets"
+    "image": "/images/events/card-newspapers.png",
+    "recap": "/what-about-newspapers",
+    "link": ""
   },
   {
     "title": "WAI x Turbocharge",
     "date": "2024-11-07",
     "time": "",
     "location": "IABC UK & Ireland Turbocharge",
-    "description": "Our speakers championed bold ideas on Gen Z's role in the workplace and joined discussions on storytelling and workplace culture.",
-    "link": "",
-    "linkText": "Get tickets"
+    "description": "Our speakers championed bold ideas on Gen Z's role in the workplace and joined inspiring discussions on storytelling and workplace culture.",
+    "image": "/images/events/card-turbocharge.jpg",
+    "recap": "",
+    "link": ""
   },
   {
     "title": "#WhataboutAI",
     "date": "2024-07-11",
-    "time": "18:00",
+    "time": "18:00 – 22:00",
     "location": "CCGroup, London",
     "description": "A debate hosted by B2B tech marketing agency CCGroup on whether we are advancing too quickly with AI.",
-    "link": "",
-    "linkText": "Get tickets"
+    "image": "/images/events/card-ai.png",
+    "recap": "/whataboutaievent",
+    "link": ""
   }
 ]

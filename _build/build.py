@@ -1,0 +1,402 @@
+"""Builds the Whataboutisms site pages into ../public.
+
+Every page shares the same header and footer, defined once below.
+Run:  python3 _build/build.py
+You only need this to change the header/footer or the fixed pages.
+To add or edit EVENTS, edit public/events.json instead (no build needed).
+"""
+from pathlib import Path
+
+OUT = Path(__file__).resolve().parent.parent / "public"
+NEWSLETTER = "https://www.sowhataboutisms.com/embed"
+EMAIL = "info@whataboutisms.org"
+
+NAV = [("Join us", "/join-us"), ("About", "/about"), ("Events", "/events"),
+       ("Contact", "/contact"), ("Blog", "/blog"),
+       ("Magazine", "https://www.sowhataboutisms.com/")]
+
+
+def page(path, title, body, active="", description="", scripts=""):
+    nav = "\n".join(
+        f'        <a href="{href}"{" class=\"active\"" if href == active else ""}'
+        f'{" target=\"_blank\" rel=\"noopener\"" if href.startswith("http") else ""}>{label}</a>'
+        for label, href in NAV)
+    desc = description or "Whataboutisms: platforming the next generation of media and communications."
+    html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title}</title>
+  <meta name="description" content="{desc}">
+  <link rel="icon" href="/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a href="/"><img src="/images/logo.png" alt="Whataboutisms home"></a>
+      <nav>
+{nav}
+      </nav>
+    </div>
+  </header>
+
+  <main>
+{body}
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <img src="/images/logo.png" alt="Whataboutisms" style="height:34px;width:auto;margin-bottom:14px">
+          <a href="mailto:{EMAIL}">{EMAIL}</a>
+        </div>
+        <div>
+          <h4>LEARN</h4>
+          <a href="/about">About</a>
+          <a href="/events">Events</a>
+          <a href="/blog">Blog</a>
+        </div>
+        <div>
+          <h4>CONTACT US</h4>
+          <a href="/join-us">Get involved</a>
+          <a href="/contact">Contact</a>
+        </div>
+        <div>
+          <h4>CONNECT</h4>
+          <a href="https://www.linkedin.com/company/whataboutismsevents" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://www.instagram.com/whataboutismsevents/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.sowhataboutisms.com/" target="_blank" rel="noopener">SoWhat magazine</a>
+        </div>
+      </div>
+      <p class="small">© <span id="year"></span> Whataboutisms</p>
+    </div>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+{scripts}
+</body>
+</html>
+"""
+    target = OUT / (path.strip("/") or "index")
+    target = target.with_suffix(".html")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(html, encoding="utf-8")
+    print("built", target.relative_to(OUT))
+
+
+def subscribe(heading="Would you like to stay in touch?",
+              text="Sign up with your email address to receive news and monthly updates."):
+    return f"""        <div class="subscribe-box">
+          <h3>{heading}</h3>
+          <p style="margin:0 0 10px">{text}</p>
+          <iframe src="{NEWSLETTER}" scrolling="no" title="Subscribe to SoWhat, the Whataboutisms newsletter"></iframe>
+          <p style="margin:6px 0 0;font-size:.85rem;color:#666">We value and respect your privacy.</p>
+        </div>"""
+
+
+# ---------------------------------------------------------------- HOME
+FRIENDS = [("partner-milltown.png", "Milltown Partners"), ("partner-hoffman.png", "The Hoffman Agency"),
+           ("partner-hope-and-glory.png", "Hope&amp;Glory"), ("partner-iabc.png", "IABC UK &amp; Ireland"),
+           ("partner-prca.png", "PRCA"), ("partner-golin.png", "Golin"),
+           ("partner-bt-group.png", "BT Group"), ("partner-whataboutisms.png", "Whataboutisms")]
+friends_html = "\n".join(f'          <img src="/images/{f}" alt="{a}" loading="lazy">' for f, a in FRIENDS)
+
+FAQS = [
+    ("Are we just all about debates?",
+     "No way! We love our debates but we are more. Think of us as a playground for critical thinking where upcoming communication pros can discuss and challenge ideas in a safe space. We've got workshops, networking events, and tons of opportunities to flex creative thinking."),
+    ("How can I get involved if I'm just starting out?",
+     "Oh, you're EXACTLY who we're here for. Get in here if you're a junior comms or media pro, and this includes students and interns. Basically, anyone with under 4 years in marketing, media, comms or creative roles."),
+    ("I'm not a 'junior'. Is Whataboutisms for me?",
+     "We are also interested in hearing from people who care about shaping the next generation of communicators, so get in touch if that's you!"),
+    ("Are you affiliated with any agency or company?",
+     f'We\'re like that cool friend who\'s friends with everyone but tied down to no one. While we\'re not affiliated with any specific agency or organisation, we collaborate with amazing host partners. Interested in partnering? We\'re all ears! Drop us an email at <a href="mailto:{EMAIL}">{EMAIL}</a>, and let\'s chat!'),
+    ("What if my Q is not FA'ed?",
+     f'Drop us a line at <a href="mailto:{EMAIL}">{EMAIL}</a> and we\'ll reply to you directly!'),
+]
+faq_html = "\n".join(f"""        <details>
+          <summary>{q}</summary>
+          <p>{a}</p>
+        </details>""" for q, a in FAQS)
+
+page("/", "Whataboutisms", f"""    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">So, whataboutisms?</p>
+        <h1>We hear enough senior leadership talk and CEO-speak</h1>
+        <p class="lead">Everyone, including those in the most junior-level roles, should have an opportunity to voice their opinions on issues they truly care about.</p>
+        <a class="btn" href="/about">Learn more</a>
+      </div>
+      <div class="hero-img" style="background-image:url('/images/hero.jpg')" role="img" aria-label="A Whataboutisms audience at an event"></div>
+    </section>
+
+    <section class="light">
+      <div class="wrap">
+        <h2 class="section-title">Hosting conversation and community</h2>
+        <p class="intro">Since July 2024, we've partnered with agencies and in-house teams to amplify the voices of emerging communicators, including junior professionals and students, to share opinions on issues they truly care about.</p>
+        <h3 style="margin-top:56px;font-size:1.3rem">New ideas, real impact</h3>
+        <div class="stats" style="margin-top:24px">
+          <div class="stat"><b>7</b><span>Events</span></div>
+          <div class="stat"><b>29+</b><span>Speakers</span></div>
+          <div class="stat"><b>11+</b><span>Supporting organisations</span></div>
+        </div>
+        <p style="margin-top:44px"><a class="btn dark" href="/events">See our events</a></p>
+      </div>
+    </section>
+
+    <div class="redbg ticker" aria-hidden="true">
+      <div>PR pros · Ad men · Journalists · Creatives · Marketers · and everything in-between · PR pros · Ad men · Journalists · Creatives · Marketers · and everything in-between ·&nbsp;</div>
+    </div>
+
+    <section class="light">
+      <div class="wrap">
+        <h2 class="section-title">Our friends</h2>
+        <div class="friends">
+{friends_html}
+        </div>
+      </div>
+    </section>
+
+    <section class="light" style="padding-top:0">
+      <div class="wrap narrow">
+        <h2 class="section-title">FAQs</h2>
+{faq_html}
+      </div>
+    </section>
+
+    <section class="redbg">
+      <div class="wrap">
+{subscribe()}
+      </div>
+    </section>""", active="/")
+
+
+# ---------------------------------------------------------------- ABOUT
+TEAM = [("eyimofe.png", "Eyimofe Okuwoga", "Founder"),
+        ("amber.png", "Amber Ellis", "Partnerships &amp; Events"),
+        ("tofunmi.png", "Tofunmi Akinde", "Online Content &amp; Social Media"),
+        ("joy.jpg", "Joy Anike Ilenreh", "Online Content &amp; Social Media"),
+        ("patrick.png", "Patrick Cooney", "Design &amp; Marketing")]
+BOARD = [("shanice.jpg", "Shanice Mears", "Co-Founder &amp; Head of Talent, The Elephant Room"),
+         ("maja.jpg", "Maja Šimunjak", "Professor of Journalism"),
+         ("greg.jpg", "Greg Double", "Creative Director, Burson"),
+         ("michael.jpg", "Michael Bartley", "Practice Director / Head of Cybersecurity, Brands2Life"),
+         ("richard.png", "Richard Fogg", "Co-MD, The Hoffman Agency UK")]
+
+
+def people(lst):
+    return "\n".join(f"""          <div class="person"><img src="/images/team/{f}" alt="{n}" loading="lazy"><b>{n}</b><span>{r}</span></div>"""
+                     for f, n, r in lst)
+
+
+page("/about", "About | Whataboutisms", f"""    <section class="banner" style="background-image:url('/images/about-hero.jpg')">
+      <div class="wrap">
+        <p class="eyebrow">About</p>
+        <h1>We are Whataboutisms.</h1>
+        <p>Platforming the next generation of media and communications.</p>
+      </div>
+    </section>
+
+    <section class="light">
+      <div class="wrap">
+        <h2 class="section-title">Our people</h2>
+        <p class="intro">Communications pros by day, WAI team by night.</p>
+        <div class="team">
+{people(TEAM)}
+        </div>
+
+        <h2 class="section-title">Advisory board</h2>
+        <p class="intro">Experienced media, PR and creative communications professionals dedicated to helping emerging talent reach their full potential.</p>
+        <div class="team">
+{people(BOARD)}
+        </div>
+      </div>
+    </section>""", active="/about", description="Meet the Whataboutisms team and advisory board.")
+
+
+# ---------------------------------------------------------------- EVENTS
+page("/events", "Events | Whataboutisms", f"""    <section class="banner" style="background-image:url('/images/events-hero.jpg')">
+      <div class="wrap">
+        <blockquote>“Holy hell was it good!”</blockquote>
+        <p>Richard Fogg, Co-MD, The Hoffman Agency UK</p>
+      </div>
+    </section>
+
+    <section class="light">
+      <div class="wrap">
+        <h2 class="section-title">Upcoming events</h2>
+        <div id="upcoming" class="events-grid"><p class="empty">Loading events…</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2 class="section-title">Past events</h2>
+        <div id="past" class="past-grid"></div>
+      </div>
+    </section>
+
+    <section class="redbg">
+      <div class="wrap">
+{subscribe("Never miss an event", "Sign up to hear about our next events first.")}
+      </div>
+    </section>""", active="/events", description="Upcoming and past Whataboutisms debates and events.",
+     scripts='  <script src="/events.js"></script>')
+
+
+# ---------------------------------------------------------------- JOIN US
+page("/join-us", "Join us | Whataboutisms", f"""    <section class="redbg">
+      <div class="wrap narrow">
+        <p class="eyebrow" style="color:var(--cream)">Join us</p>
+        <h1 class="section-title" style="font-size:clamp(2.2rem,5vw,3.6rem)">Want to join the WAI community?</h1>
+        <h2 style="font-size:1.4rem;margin:34px 0 16px">Welcome to Wai &amp; Friends</h2>
+        <p class="intro">Starting out in communications can feel isolating. You're building your career, learning the ropes, and trying to find your people in an industry that can feel cliquey and hard to break into. It's tough when everyone around you seems further ahead, or when you just want to meet someone who's navigating the same challenges as you.</p>
+        <p class="intro"><b>That's where we come in.</b></p>
+        <p class="intro">Wai &amp; Friends is a casual community for young professionals in communications who are figuring it out, building their careers, and looking for people who get it. No hierarchies, no awkward networking scripts, just real connections with people at the same stage as you.</p>
+        <h3 style="font-size:1.2rem;margin:30px 0 10px">What we offer</h3>
+        <ul class="intro">
+          <li>A space to meet like-minded professionals in your field</li>
+          <li>Exclusive training sessions, workshops, and events</li>
+          <li>A community that actually feels like community</li>
+        </ul>
+        <p class="intro">Whether you're in PR, social media, branding, or still figuring out which corner of comms feels right, you're welcome here. Come for the insights, stay for the friendships.</p>
+      </div>
+      <div class="wrap">
+        <div class="photos">
+          <img src="/images/join-1.jpg" alt="Wai &amp; Friends community event" loading="lazy">
+          <img src="/images/join-2.jpg" alt="Wai &amp; Friends community event" loading="lazy">
+          <img src="/images/join-3.jpg" alt="Wai &amp; Friends community event" loading="lazy">
+        </div>
+{subscribe("Join Wai &amp; Friends", "Sign up with your email address to hear about community meet-ups, workshops and events.")}
+        <h3 style="font-size:1.2rem;margin:44px 0 12px">Follow us on social</h3>
+        <p><a class="btn" href="https://www.linkedin.com/company/whataboutismsevents" target="_blank" rel="noopener">LinkedIn</a>
+           <a class="btn" href="https://www.instagram.com/whataboutismsevents/" target="_blank" rel="noopener" style="margin-left:10px">Instagram</a></p>
+      </div>
+    </section>""", active="/join-us", description="Join Wai & Friends, the Whataboutisms community for emerging communicators.")
+
+
+# ---------------------------------------------------------------- CONTACT
+page("/contact", "Contact | Whataboutisms", f"""    <section class="light">
+      <div class="wrap contact-grid">
+        <div>
+          <h1 class="section-title" style="font-size:clamp(2.4rem,6vw,4.2rem)">Contact us.</h1>
+          <p class="intro">Interested in working together or just finding out more? Drop us an email and we will be in touch shortly. We can't wait to hear from you!</p>
+          <p style="margin-top:28px"><a class="btn dark" href="mailto:{EMAIL}">{EMAIL}</a></p>
+        </div>
+        <img src="/images/contact.jpg" alt="Whataboutisms event" loading="lazy">
+      </div>
+    </section>""", active="/contact", description="Get in touch with Whataboutisms.")
+
+
+# ---------------------------------------------------------------- RECAPS
+def recap(path, title, meta, img, paras, extra=""):
+    body = "\n".join(f"        <p>{p}</p>" for p in paras)
+    page(path, f"{title} | Whataboutisms", f"""    <section class="article light">
+      <div class="wrap narrow">
+        <a class="back" href="/events">← Back to all events</a>
+        <h1>{title}</h1>
+        <p class="meta">{meta}</p>
+        <img class="cover" src="/images/events/{img}" alt="{title}">
+{body}
+{extra}
+      </div>
+    </section>
+    <section class="redbg">
+      <div class="wrap">
+{subscribe("Never miss an event", "Sign up to hear about our next events first.")}
+      </div>
+    </section>""", active="/events")
+
+
+recap("/whataboutaievent", "#WhatAboutAI", "11th July, 2024 · CCGroup Offices, London, UK", "recap-ai.jpg", [
+    "An engaging and thought-provoking evening tailored specifically for young communications professionals. This event featured a dynamic debate on the rapid advancements in Artificial Intelligence and their implications globally and for our industry.",
+    "Following the debate, there was an opportunity to network with peers, industry leaders, and AI experts at the offices of B2B tech PR &amp; Marketing agency CCGroup."])
+
+recap("/what-about-newspapers", "#WhatAboutNewspapers", "20th November, 2024 · Milltown Partners, London, UK", "recap-newspapers.jpg", [
+    "This year, The Evening Standard printed its final paper ahead of a move to weekly-only editions and a rebrand. This is undoubtedly tied to the rise of social media. According to research from Press Gazette on where Britons get their news, social media (33%) was found to have a larger share than printed publications (15%).",
+    "But is this a bad thing or just a natural evolution? In collaboration with global reputation and policy advisory firm Milltown Partners, we discussed the current and future state of newspapers."])
+
+recap("/whataboutdei", "#WhatAboutDE&amp;I", "30th April, 2025 · Golin Offices, London, UK", "recap-dei.jpg", [
+    "At Golin's London offices, we cut straight to one of the most provocative questions in our industry: was corporate DEI ever more than a PR stunt?",
+    "The room was alive with candid perspectives as speakers and attendees traced the rise of DEI commitments in 2020 and examined what their rollback today really means. Far from a simple yes-or-no debate, the evening opened space for bold, sometimes uncomfortable conversations, and a chance for everyone present to test their own views alongside those of peers and industry leaders."])
+
+recap("/whataboutimc", "#WhatAboutIMC", "24th July, 2025 · BT Group Offices, London, UK", "recap-imc.jpg", [
+    "Hosted at BT Group HQ, this #Whataboutisms event marked a new chapter with the launch of the WAI Spotlight: a series of concise, 5-minute talks that gave emerging voices the chance to provoke, challenge, and inspire before the main debate.",
+    "The central question of the evening (are we witnessing the end of specialist agencies, or the rise of a smarter, more integrated future?) sparked sharp exchanges and fresh perspectives from across PR, advertising, digital, and beyond. The panel and Spotlight speakers kept the discussion honest and lively, reflecting the real tensions shaping the future of communications agencies.",
+    "With a packed room, diverse viewpoints, and conversations that spilled well beyond the stage, the event showed just how much appetite there is for debating what comes next. Huge thanks to our panelists, Spotlight speakers, and BT Group for hosting us so generously."])
+
+recap("/whataboutthejobmarket", "#WhataboutTheJobMarket", "16th September, 2026 · The Hoffman Agency, London, UK", "recap-jobmarket.jpg", [
+    "This #Whataboutisms event brought together people from across the communications industry to confront a question many are quietly asking: what is it really like trying to find a job in comms in 2026? Against a backdrop of competitive entry-level roles, changing expectations around hybrid work and the rise of AI, the discussion explored why finding your place in the industry can feel like a job in itself.",
+    "The evening began with our WAI Spotlight speakers, Amelie Abass, Ridhka Kakkar and Shuprima Guha, who each took to the stage to share a short talk on a subject that mattered to them. Their varied perspectives set the tone for an evening of open conversation, fresh ideas and emerging voices.",
+    "The main panel brought together Graduate Account Executive Tehreem Fatima; Satchit Srikanth, Recruitment Consultant at The Outliers; Oris Ikomi, Senior Programme Manager at the Taylor Bennett Foundation; and Aimee Waving, Senior Account Director at The Hoffman Agency. Moderated by Whataboutisms' Amber Ellis, the discussion explored what employers are looking for, the pressure to stand out and the realities of navigating applications, interviews, rejection and new opportunities.",
+    "With candid conversation, practical advice and plenty of shared experiences, the event offered a valuable look at how the communications job market is changing, and how candidates can navigate it."])
+
+
+# ---------------------------------------------------------------- BLOG
+POSTS = [
+    ("/blog/the-why-of-wai-reflecting-on-one-year-of-whataboutisms",
+     "The why of WAI: reflecting on one year of Whataboutisms", "Eyimofe Okuwoga", "28 July 2025", "blog/why-of-wai.jpg",
+     "Founder Eyimofe Okuwoga looks back on how Whataboutisms started and what its first year taught us.", [
+        "There are often things you attribute to hard work and others, undoubtedly, to good fortune. Whataboutisms was founded on the thinnest miracle: Elizabeth Bannuka, founder of BME PR Pros, would deliver a DEI workshop at my employer, CCGroup, and I would hijack her after the session to talk about this idea I'd had. The idea itself wasn't revolutionary; it was a debate of comms people, by comms people, for comms people. But the name? I outdid myself, I thought at the time. For context, Whataboutism is the technique or practice of responding to an accusation or difficult question by making a counter-accusation or raising a different issue.",
+        "Apart from a self-proclaimed (now confirmed by some others) single-use genius on this issue, I had no other direction. Elizabeth asked me to put a call in her diary. Led by her, we ended the call with a clear idea of what Whataboutisms would be: a platform focused on young (now 'emerging', as newness is sometimes divisible from age) communication pros. The concept of senior agency leadership arguing about anything would either be good comedy or an economic disaster, or both; in any case, it offers the least altruistic value.",
+        "CCGroup, a Hoffman Agency, was the natural home for our first event, having co-opted fellow CCGroupies Richard Fogg, then CEO (who has assumed a co-MD title post-acquisition), as an advisory board member, and Amber Ellis (events/partnerships) and Patrick Cooney (marketing) as team members. It was titled WhataboutAI. I'm just as proud of the 'Whatabout' naming system as I am of the name itself.",
+        "We discussed AI and its implications for comms people, especially 'young' comms professionals. On the debate panel: Khairat Shaaban and Benjamin Burwell, both very early in their careers. Then, Saint Adams and Yasir Guerziz, who were still university students. The audience came to support young people and left with arguments, counter-arguments, passion and brilliance, as I said at the time.",
+        "Our first judges (although we would now call them 'mentors') were journalists Chikamso Chukwuenyem and Habiba Katsha. Then, Burson Creative's Greg Double and, of course, fellow CCGroupie and Head of Telecoms Anaïs Merlin (who's now enjoying a career break). The line-up was ridiculous for a first event. Joy Anike Ilenreh, our final team member (at the time), responsible for social media, single-handedly brought in the journalist judges and university debaters. This is important information because we had over thirty responses to our latest speaker submissions call-out. For our first event, we had zero.",
+        "Within the past year, we've hosted several events with IABC UK&amp;I, Milltown Partners, and Golin. We've platformed a (very) senior comms director at Zalando and an account executive at Hope and Glory PR on the same stage. In the same way, we've discussed DEI with the director of comms at Oracle and a junior account executive at CCGroup, sharing a stage. The idea is that your ideas (as a junior comms or media professional) matter just as much as anyone else who has been in the industry for however long. This is our mantra.",
+        "Our anniversary event, hosted by BT Group on July 24, featured our largest speaker lineup ever: eight speakers, two sessions, one evening. Although there is no precedent for a failed event, we can still say, as the kids do, that we cooked with this one.",
+        "Some months ago, I asked former Whataboutisms panellists for a testimonial. One of them said:",
+        "<blockquote class=\"quote\">Whataboutisms gave me an opportunity that I truly never thought I'd have so early on in my career. Being asked to be a part of the debate at the IABC Turbocharge conference not only boosted my confidence but also made me realise that opportunities that I thought were only for more seasoned professionals were available to me too. Since speaking at the conference, I've been able to grow my professional network and my profile as a whole, which has allowed me to access further opportunities like chairing the International Women's Day panel at Cirkle.</blockquote>",
+        "On some days, when I have to juggle work with other personal projects, and frankly, just life itself, I think about quitting. But words like these keep me going, and are the only reason I still lead Whataboutisms (now a team of five; Tofunmi Akinde being the newest and most energetic of us). If, one day, I find out its vision serves no one, I will have to stop. But of course, there's an eternal supply of emerging professionals who haven't discovered WAI, and I want them to, for all our sakes.",
+     ]),
+    ("/blog/prca-whataboutisms-cpd-partnership",
+     "Embracing New Perspectives: Whataboutisms and PRCA's CPD Partnership", "Amber Ellis", "13 November 2024", "blog/prca-cpd.png",
+     "We're thrilled to announce our latest partnership with PRCA UK, offering a unique opportunity for development and growth.", [
+        "As the communication landscape evolves, it's crucial for professionals, both seasoned and emerging, to engage in meaningful dialogue and continuous learning. This is where the partnership between Whataboutisms (WAI) and the Public Relations and Communications Association (PRCA) comes into play, offering a unique opportunity for development and growth within our industry.",
+        "At WAI, we believe in the power of young communicators to reshape the future of our industry. Our mission is to platform voices studying and in junior-level roles (interns, apprentices, and trainees), allowing them to express their opinions and share ideas on topics they are passionate about. By doing so, we foster critical thinking and cultivate intellectual discourse among emerging talents.",
+        "<h2>A recap of our first event</h2>",
+        "In July, we hosted our inaugural Whataboutisms event, in partnership with tech PR and marketing agency CCGroup, which was met with remarkable enthusiasm and support. This gathering brought together a diverse group of young professionals and industry veterans, sparking conversations that challenged the status quo. Our incredible panellists of juniors and students were eloquent, prepared and passionate when debating the topic \"are we moving too fast with AI in communications?\". It was a vibrant atmosphere for learning and networking.",
+        "Our judging panel was made up of notable industry figures: journalist Habiba Katsha, Head of Telecoms at CCGroup Anaïs Merlin, journalist Chikamso Chukwuenyem and Creative Director at Burson Greg Double, who gave in-depth feedback for each panellist, allowing opportunities for growth early on in the panellists' careers.",
+        "<h2>Upcoming event: save the date!</h2>",
+        "As part of our collaboration with the PRCA, we are excited to inform you that attendance at any WAI event qualifies for PRCA Continuing Professional Development (CPD) points. This integration emphasises the value of continuous learning and professional growth, encouraging attendees to not only engage with fresh ideas but also advance their careers.",
+        "We are thrilled to announce our next event on November 20th, 2024, hosted by global reputation and policy advisory firm Milltown Partners. This evening promises to be filled with thought-provoking discussions and industry insights. It aligns perfectly with our mission to create a safe space for young communication professionals, encouraging them to share their perspectives and contribute to the ongoing dialogue within our field. Join us in their Holborn offices for an evening of discussion and networking.",
+        "In a time where the voice of young communicators is often underrepresented, WAI's commitment is to amplify these voices. Through our partnership with the PRCA, we are not just promoting events; we are fostering an ecosystem of learning, innovation, and collaboration within the communications industry.",
+        "Together, we can make a significant impact. Join us on this journey, and let's shape the future together!",
+        "<em>First published in a PRCA CPD newsletter.</em>",
+     ]),
+]
+
+cards = []
+for path, title, author, date, img, summary, paras in POSTS:
+    body = "\n".join(p if p.startswith("<h2") or p.startswith("<blockquote") else f"        <p>{p}</p>" for p in paras)
+    page(path, f"{title} | Whataboutisms", f"""    <section class="article light">
+      <div class="wrap narrow">
+        <a class="back" href="/blog">← Back to the blog</a>
+        <h1>{title}</h1>
+        <p class="meta">By {author} · {date}</p>
+        <img class="cover" src="/images/{img}" alt="">
+{body}
+      </div>
+    </section>""", active="/blog", description=summary)
+    cards.append(f"""          <a class="post" href="{path}">
+            <img src="/images/{img}" alt="" loading="lazy">
+            <div class="body">
+              <div class="meta">{author} · {date}</div>
+              <h3>{title}</h3>
+              <p>{summary}</p>
+              <span class="more">Read more →</span>
+            </div>
+          </a>""")
+
+page("/blog", "Blog | Whataboutisms", f"""    <section class="light">
+      <div class="wrap">
+        <p class="eyebrow">Blog</p>
+        <h1 class="section-title" style="font-size:clamp(2.2rem,5vw,3.6rem)">From the WAI team</h1>
+        <div class="posts">
+{chr(10).join(cards)}
+        </div>
+        <p style="margin-top:50px" class="intro">For more stories on marketing, communications and culture, read <a href="https://www.sowhataboutisms.com/" target="_blank" rel="noopener"><b>SoWhat</b></a>, our magazine.</p>
+      </div>
+    </section>""", active="/blog", description="News and reflections from the Whataboutisms team.")

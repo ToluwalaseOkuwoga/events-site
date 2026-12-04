@@ -1,26 +1,56 @@
 [
   {
-    "title": "Winter Networking Evening",
-    "date": "2026-12-18",
-    "time": "18:30",
-    "location": "Tallinn",
-    "description": "An informal evening to meet new people, share ideas and enjoy good company.",
-    "link": "https://www.eventbrite.com/"
+    "title": "#WhataboutTheJobMarket",
+    "date": "2026-09-16",
+    "time": "18:00",
+    "location": "The Hoffman Agency, London",
+    "description": "What is it really like to search for a job in comms in 2026? From changing employer expectations and AI to applications, interviews and the pressure to stand out.",
+    "link": "",
+    "linkText": "Get tickets"
   },
   {
-    "title": "New Year Kick-off Workshop",
-    "date": "2027-01-15",
-    "time": "17:00",
-    "location": "Tallinn",
-    "description": "Set your goals for the year in a hands-on group workshop.",
-    "link": "https://www.eventbrite.com/"
+    "title": "#WhataboutIMC",
+    "date": "2025-07-24",
+    "time": "18:00",
+    "location": "London",
+    "description": "The communications industry faces a pivotal question: are we witnessing the end of specialist agencies?",
+    "link": "",
+    "linkText": "Get tickets"
   },
   {
-    "title": "Autumn Social",
-    "date": "2026-10-10",
-    "time": "19:00",
-    "location": "Tallinn",
-    "description": "Our autumn get-together. Thanks to everyone who came!",
-    "link": "https://www.eventbrite.com/"
+    "title": "#WhataboutDEI",
+    "date": "2025-04-30",
+    "time": "18:00",
+    "location": "Golin, London",
+    "description": "In partnership with Golin: was DEI ever a genuine commitment, or merely a PR play?",
+    "link": "",
+    "linkText": "Get tickets"
+  },
+  {
+    "title": "#WhataboutNewspapers",
+    "date": "2024-11-20",
+    "time": "18:00",
+    "location": "London",
+    "description": "In collaboration with global reputation and policy advisory firm Milltown Partners, on the current and future state of newspapers.",
+    "link": "",
+    "linkText": "Get tickets"
+  },
+  {
+    "title": "WAI x Turbocharge",
+    "date": "2024-11-07",
+    "time": "",
+    "location": "IABC UK & Ireland Turbocharge",
+    "description": "Our speakers championed bold ideas on Gen Z's role in the workplace and joined discussions on storytelling and workplace culture.",
+    "link": "",
+    "linkText": "Get tickets"
+  },
+  {
+    "title": "#WhataboutAI",
+    "date": "2024-07-11",
+    "time": "18:00",
+    "location": "CCGroup, London",
+    "description": "A debate hosted by B2B tech marketing agency CCGroup on whether we are advancing too quickly with AI.",
+    "link": "",
+    "linkText": "Get tickets"
   }
 ]

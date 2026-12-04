@@ -16,15 +16,11 @@ NAV = [("Join us", "/join-us"), ("About", "/about"), ("Events", "/events"),
        ("Magazine", "https://www.sowhataboutisms.com/")]
 
 
-SIGNUP_ACTION = "https://www.sowhataboutisms.com/api/v1/free?nojs=true"
-
-
 def signup_form(extra_class=""):
-    """Email sign-up that subscribes people to SoWhat on Substack."""
-    return f'''<form class="signup {extra_class}" action="{SIGNUP_ACTION}" method="post" target="_blank">
-          <input type="email" name="email" placeholder="Email Address" required aria-label="Email address">
-          <button type="submit">Sign Up</button>
-        </form>'''
+    """Substack's own sign-up box for SoWhat: people subscribe in one step, right on the page."""
+    return f'''<div class="signup-embed {extra_class}">
+          <iframe src="{NEWSLETTER}" title="Subscribe to SoWhat, the Whataboutisms newsletter" scrolling="no" loading="lazy"></iframe>
+        </div>'''
 
 
 ICON_LINKEDIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.5 9h-3v10h3V9zm-1.5-1.4a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4zM20.5 13.3c0-2.9-1.6-4.5-3.9-4.5-1.7 0-2.6 1-3 1.6V9h-3v10h3v-5.3c0-1.4.6-2.4 1.8-2.4 1.1 0 1.6.8 1.6 2.4V19h3v-5.7z"/></svg>'

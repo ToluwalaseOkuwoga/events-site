@@ -113,6 +113,42 @@ def subscribe(heading="Would you like to stay in touch?",
         </div>"""
 
 
+# ---------------------------------------------------------------- HOLDING PAGE
+# Shown on whataboutisms.org while COMING_SOON is true in src/index.js.
+(OUT / "coming-soon.html").write_text(f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Whataboutisms | We'll be back soon</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,400;125,800&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="holding">
+  <main class="holding-main">
+    <img class="holding-logo" src="/images/logo.png" alt="wai">
+    <p class="eyebrow">So, whataboutisms?</p>
+    <h1>We'll be back soon.</h1>
+    <p class="holding-text">Our new website is on its way. In the meantime, sign up to hear about our next events, or say hello at <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+    <div class="holding-signup">
+      <iframe src="{NEWSLETTER}" title="Subscribe to SoWhat, the Whataboutisms newsletter" scrolling="no"></iframe>
+    </div>
+    <div class="socials holding-socials">
+      <a href="https://www.linkedin.com/company/whataboutismsevents" target="_blank" rel="noopener" aria-label="LinkedIn">{ICON_LINKEDIN}</a>
+      <a href="https://www.instagram.com/whataboutismsevents/" target="_blank" rel="noopener" aria-label="Instagram">{ICON_INSTAGRAM}</a>
+    </div>
+  </main>
+  <img class="holding-wordmark" src="/images/wordmark.png" alt="whataboutisms">
+</body>
+</html>
+""", encoding="utf-8")
+print("built coming-soon.html")
+
+
 # ---------------------------------------------------------------- HOME
 FRIENDS = [("partner-milltown.png", "Milltown Partners"), ("partner-hoffman.png", "The Hoffman Agency"),
            ("partner-hope-and-glory.png", "Hope&amp;Glory"), ("partner-iabc.png", "IABC UK &amp; Ireland"),

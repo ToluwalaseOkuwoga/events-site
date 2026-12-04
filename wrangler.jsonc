@@ -1,9 +1,13 @@
 {
   // Settings that tell Cloudflare how to publish this site.
-  // The website files (index.html and events.json) live in the "public" folder.
+  // Website files live in the "public" folder; src/index.js decides
+  // whether whataboutisms.org shows the full site or the holding page.
   "name": "events-site",
+  "main": "src/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
   }
 }

@@ -64,30 +64,36 @@
 
   <footer class="site">
     <div class="wrap">
-      <div class="cols">
-        <div>
-          <img src="/images/logo.png" alt="Whataboutisms" style="height:34px;width:auto;margin-bottom:14px">
-          <a href="mailto:info@whataboutisms.org">info@whataboutisms.org</a>
+      <div class="footer-grid">
+        <div class="footer-signup">
+          <h2>Would you like to stay in touch?</h2>
+          <p>Sign up with your email address to receive news and monthly updates.</p>
+          <form class="signup " action="https://www.sowhataboutisms.com/api/v1/free?nojs=true" method="post" target="_blank">
+          <input type="email" name="email" placeholder="Email Address" required aria-label="Email address">
+          <button type="submit">Sign Up</button>
+        </form>
+          <p class="privacy">We value and respect your privacy.</p>
         </div>
-        <div>
+        <div class="footer-col">
           <h4>LEARN</h4>
-          <a href="/about">About</a>
-          <a href="/events">Events</a>
-          <a href="/blog">Blog</a>
+          <a href="/about">ABOUT</a>
+          <a href="/events">EVENTS</a>
+          <a href="/blog">BLOG</a>
         </div>
-        <div>
+        <div class="footer-col">
           <h4>CONTACT US</h4>
-          <a href="/join-us">Get involved</a>
-          <a href="/contact">Contact</a>
+          <a href="/join-us">GET INVOLVED</a>
         </div>
-        <div>
+        <div class="footer-col">
           <h4>CONNECT</h4>
-          <a href="https://www.linkedin.com/company/whataboutismsevents" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://www.instagram.com/whataboutismsevents/" target="_blank" rel="noopener">Instagram</a>
-          <a href="https://www.sowhataboutisms.com/" target="_blank" rel="noopener">SoWhat magazine</a>
+          <div class="socials">
+            <a href="https://www.linkedin.com/company/whataboutismsevents" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.5 9h-3v10h3V9zm-1.5-1.4a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4zM20.5 13.3c0-2.9-1.6-4.5-3.9-4.5-1.7 0-2.6 1-3 1.6V9h-3v10h3v-5.3c0-1.4.6-2.4 1.8-2.4 1.1 0 1.6.8 1.6 2.4V19h3v-5.7z"/></svg></a>
+            <a href="https://www.instagram.com/whataboutismsevents/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.8" cy="7.2" r="1.1" fill="currentColor"/></svg></a>
+          </div>
         </div>
       </div>
-      <p class="small">© <span id="year"></span> Whataboutisms</p>
+      <img class="wordmark" src="/images/partner-whataboutisms.png" alt="whataboutisms">
+      <p class="small">© <span id="year"></span> Whataboutisms · <a href="mailto:info@whataboutisms.org">info@whataboutisms.org</a></p>
     </div>
   </footer>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>

@@ -16,6 +16,21 @@ NAV = [("Join us", "/join-us"), ("About", "/about"), ("Events", "/events"),
        ("Magazine", "https://www.sowhataboutisms.com/")]
 
 
+SIGNUP_ACTION = "https://www.sowhataboutisms.com/api/v1/free?nojs=true"
+
+
+def signup_form(extra_class=""):
+    """Email sign-up that subscribes people to SoWhat on Substack."""
+    return f'''<form class="signup {extra_class}" action="{SIGNUP_ACTION}" method="post" target="_blank">
+          <input type="email" name="email" placeholder="Email Address" required aria-label="Email address">
+          <button type="submit">Sign Up</button>
+        </form>'''
+
+
+ICON_LINKEDIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.5 9h-3v10h3V9zm-1.5-1.4a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4zM20.5 13.3c0-2.9-1.6-4.5-3.9-4.5-1.7 0-2.6 1-3 1.6V9h-3v10h3v-5.3c0-1.4.6-2.4 1.8-2.4 1.1 0 1.6.8 1.6 2.4V19h3v-5.7z"/></svg>'
+ICON_INSTAGRAM = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.8" cy="7.2" r="1.1" fill="currentColor"/></svg>'
+
+
 def page(path, title, body, active="", description="", scripts=""):
     nav = "\n".join(
         f'        <a href="{href}"{" class=\"active\"" if href == active else ""}'
@@ -51,30 +66,33 @@ def page(path, title, body, active="", description="", scripts=""):
 
   <footer class="site">
     <div class="wrap">
-      <div class="cols">
-        <div>
-          <img src="/images/logo.png" alt="Whataboutisms" style="height:34px;width:auto;margin-bottom:14px">
-          <a href="mailto:{EMAIL}">{EMAIL}</a>
+      <div class="footer-grid">
+        <div class="footer-signup">
+          <h2>Would you like to stay in touch?</h2>
+          <p>Sign up with your email address to receive news and monthly updates.</p>
+          {signup_form()}
+          <p class="privacy">We value and respect your privacy.</p>
         </div>
-        <div>
+        <div class="footer-col">
           <h4>LEARN</h4>
-          <a href="/about">About</a>
-          <a href="/events">Events</a>
-          <a href="/blog">Blog</a>
+          <a href="/about">ABOUT</a>
+          <a href="/events">EVENTS</a>
+          <a href="/blog">BLOG</a>
         </div>
-        <div>
+        <div class="footer-col">
           <h4>CONTACT US</h4>
-          <a href="/join-us">Get involved</a>
-          <a href="/contact">Contact</a>
+          <a href="/join-us">GET INVOLVED</a>
         </div>
-        <div>
+        <div class="footer-col">
           <h4>CONNECT</h4>
-          <a href="https://www.linkedin.com/company/whataboutismsevents" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://www.instagram.com/whataboutismsevents/" target="_blank" rel="noopener">Instagram</a>
-          <a href="https://www.sowhataboutisms.com/" target="_blank" rel="noopener">SoWhat magazine</a>
+          <div class="socials">
+            <a href="https://www.linkedin.com/company/whataboutismsevents" target="_blank" rel="noopener" aria-label="LinkedIn">{ICON_LINKEDIN}</a>
+            <a href="https://www.instagram.com/whataboutismsevents/" target="_blank" rel="noopener" aria-label="Instagram">{ICON_INSTAGRAM}</a>
+          </div>
         </div>
       </div>
-      <p class="small">© <span id="year"></span> Whataboutisms</p>
+      <img class="wordmark" src="/images/partner-whataboutisms.png" alt="whataboutisms">
+      <p class="small">© <span id="year"></span> Whataboutisms · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
     </div>
   </footer>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
@@ -123,53 +141,62 @@ faq_html = "\n".join(f"""        <details>
           <p>{a}</p>
         </details>""" for q, a in FAQS)
 
+FRIEND_GRID = [
+    ("partner-milltown.png", "Milltown Partners"), None, ("partner-hoffman.png", "The Hoffman Agency"),
+    ("partner-prca.png", "PRCA"), "TITLE", ("partner-iabc.png", "IABC UK &amp; Ireland"),
+    ("partner-golin.png", "Golin"), ("partner-bt-group.png", "BT Group"), ("partner-hope-and-glory.png", "Hope&amp;Glory")]
+friend_cells = "\n".join(
+    '          <h2 class="friends-title">Our friends</h2>' if c == "TITLE" else
+    '          <div></div>' if c is None else
+    f'          <img src="/images/{c[0]}" alt="{c[1]}" loading="lazy">' for c in FRIEND_GRID)
+
 page("/", "Whataboutisms", f"""    <section class="hero">
       <div class="hero-text">
         <p class="eyebrow">So, whataboutisms?</p>
         <h1>We hear enough senior leadership talk and CEO-speak</h1>
-        <p class="lead">Everyone, including those in the most junior-level roles, should have an opportunity to voice their opinions on issues they truly care about.</p>
-        <a class="btn" href="/about">Learn more</a>
+        <p class="lead">Everyone—including those in the most junior-level roles—should have an opportunity to voice their opinions on issues they truly care about</p>
+        <a class="btn wide" href="/about">Learn more</a>
       </div>
       <div class="hero-img" style="background-image:url('/images/hero.jpg')" role="img" aria-label="A Whataboutisms audience at an event"></div>
     </section>
 
-    <section class="light">
+    <section class="light impact">
       <div class="wrap">
-        <h2 class="section-title">Hosting conversation and community</h2>
-        <p class="intro">Since July 2024, we've partnered with agencies and in-house teams to amplify the voices of emerging communicators, including junior professionals and students, to share opinions on issues they truly care about.</p>
-        <h3 style="margin-top:56px;font-size:1.3rem">New ideas, real impact</h3>
-        <div class="stats" style="margin-top:24px">
+        <p class="eyebrow">Hosting conversation and community</p>
+        <h2 class="big-title">New ideas, real impact</h2>
+        <p class="intro">Since July 2024, we've partnered with agencies and in-house teams to amplify the voices of emerging communicators, including junior professionals and students, to share opinions on issues they truly care about</p>
+        <div class="stats">
           <div class="stat"><b>7</b><span>Events</span></div>
           <div class="stat"><b>29+</b><span>Speakers</span></div>
           <div class="stat"><b>11+</b><span>Supporting organisations</span></div>
         </div>
-        <p style="margin-top:44px"><a class="btn dark" href="/events">See our events</a></p>
       </div>
     </section>
 
-    <div class="redbg ticker" aria-hidden="true">
+    <div class="ticker" aria-hidden="true">
       <div>PR pros · Ad men · Journalists · Creatives · Marketers · and everything in-between · PR pros · Ad men · Journalists · Creatives · Marketers · and everything in-between ·&nbsp;</div>
     </div>
 
-    <section class="light">
+    <section class="redbg friends-section">
       <div class="wrap">
-        <h2 class="section-title">Our friends</h2>
-        <div class="friends">
-{friends_html}
+        <div class="friends-grid">
+{friend_cells}
         </div>
       </div>
     </section>
 
-    <section class="light" style="padding-top:0">
-      <div class="wrap narrow">
-        <h2 class="section-title">FAQs</h2>
+    <section class="light faq-section">
+      <div class="wrap faq-wrap">
+        <h2 class="faq-title">FAQs</h2>
 {faq_html}
       </div>
     </section>
 
-    <section class="redbg">
+    <section class="redbg newsletter">
       <div class="wrap">
-{subscribe()}
+        <h2>Newsletter</h2>
+        <p>Sign up with your email address to receive news and updates</p>
+        {signup_form("on-red")}
       </div>
     </section>""", active="/")
 

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Events</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #1f1f1f;
+      background: #faf8f5;
+      line-height: 1.5;
+    }
+    header {
+      padding: 64px 24px 40px;
+      text-align: center;
+      background: #1f3a34;
+      color: #fff;
+    }
+    header h1 { margin: 0 0 8px; font-size: 2.4rem; }
+    header p { margin: 0; opacity: 0.85; }
+    main { max-width: 760px; margin: 0 auto; padding: 40px 20px; }
+    h2 { font-size: 1.5rem; margin: 40px 0 16px; }
+    .event {
+      background: #fff;
+      border: 1px solid #e6e1d9;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+    .event .date { color: #b4562f; font-weight: 600; font-size: 0.9rem; }
+    .event h3 { margin: 4px 0 8px; font-size: 1.25rem; }
+    .event p { margin: 0 0 14px; color: #444; }
+    .event a {
+      display: inline-block;
+      padding: 10px 18px;
+      background: #1f3a34;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .event a:hover { background: #2c5249; }
+    .past { opacity: 0.6; }
+    .past a { background: #888; }
+    .empty { color: #777; }
+    .subscribe {
+      background: #fff;
+      border: 1px solid #e6e1d9;
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+    }
+    .subscribe iframe { width: 100%; max-width: 480px; height: 150px; border: none; }
+    footer { text-align: center; padding: 32px; color: #888; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Our Events</h1>
+    <p>Meetups, workshops and gatherings. Join us at the next one.</p>
+  </header>
+
+  <main>
+    <h2>Upcoming events</h2>
+    <div id="upcoming"><p class="empty">Loading events…</p></div>
+
+    <h2>Stay in the loop</h2>
+    <div class="subscribe">
+      <p>Get new events in your inbox.</p>
+      <!-- Replace YOURNAME with your Substack name -->
+      <iframe src="https://YOURNAME.substack.com/embed" scrolling="no"></iframe>
+    </div>
+
+    <h2>Past events</h2>
+    <div id="past"></div>
+  </main>
+
+  <footer>© <span id="year"></span> Our Events</footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function formatDate(iso) {
+      return new Date(iso + "T00:00:00").toLocaleDateString("en-GB", {
+        weekday: "short", day: "numeric", month: "long", year: "numeric"
+      });
+    }
+
+    function card(ev, isPast) {
+      const div = document.createElement("div");
+      div.className = "event" + (isPast ? " past" : "");
+      div.innerHTML = `
+        <div class="date"></div>
+        <h3></h3>
+        <p></p>
+        <a target="_blank" rel="noopener"></a>`;
+      div.querySelector(".date").textContent =
+        formatDate(ev.date) + (ev.time ? " · " + ev.time : "") + (ev.location ? " · " + ev.location : "");
+      div.querySelector("h3").textContent = ev.title;
+      div.querySelector("p").textContent = ev.description || "";
+      const link = div.querySelector("a");
+      link.href = ev.link;
+      link.textContent = isPast ? "View event" : "Get tickets";
+      return div;
+    }
+
+    fetch("events.json")
+      .then(r => r.json())
+      .then(events => {
+        const today = new Date().toISOString().slice(0, 10);
+        const upcoming = events.filter(e => e.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+        const past = events.filter(e => e.date < today).sort((a, b) => b.date.localeCompare(a.date));
+
+        const up = document.getElementById("upcoming");
+        up.innerHTML = "";
+        if (upcoming.length === 0) up.innerHTML = '<p class="empty">No upcoming events right now. Subscribe below to hear about the next one.</p>';
+        upcoming.forEach(e => up.appendChild(card(e, false)));
+
+        const pa = document.getElementById("past");
+        past.forEach(e => pa.appendChild(card(e, true)));
+      })
+      .catch(() => {
+        document.getElementById("upcoming").innerHTML = '<p class="empty">Events could not be loaded.</p>';
+      });
+  </script>
+</body>
+</html>

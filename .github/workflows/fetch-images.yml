@@ -1,0 +1,21 @@
+# One-time job: copies the large wordmark image from Squarespace
+name: Fetch wordmark
+on:
+  push:
+    paths: [".github/workflows/fetch-images.yml"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSL "https://images.squarespace-cdn.com/content/v1/66edc53dbb86fb3aa3b5954f/fde610eb-6238-461f-9931-a892dd479dd6/Untitled+design+%288%29.png?format=1500w" -o public/images/wordmark.png
+          ls -la public/images/wordmark.png
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/fetch-images.yml
+          git add public/images/wordmark.png
+          git commit -m "Add large wordmark image; remove one-time job"
+          git push

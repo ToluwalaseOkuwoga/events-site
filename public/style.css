@@ -223,3 +223,4 @@ footer.site .small a { display: inline; }
   header.site nav { gap: 6px 16px; font-size: .92rem; }
 }
 h1, h2, h3, blockquote { overflow-wrap: anywhere; }
+@media (max-width: 820px) { .friends-grid img:last-child { grid-column: 1 / -1; } }

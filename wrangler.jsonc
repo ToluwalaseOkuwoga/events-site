@@ -1,0 +1,9 @@
+{
+  // Settings that tell Cloudflare how to publish this site.
+  // The website files (index.html and events.json) live in the "public" folder.
+  "name": "events-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public"
+  }
+}

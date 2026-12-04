@@ -222,3 +222,4 @@ footer.site .small a { display: inline; }
   header.site .wrap { padding-top: 12px; padding-bottom: 12px; gap: 10px 18px; }
   header.site nav { gap: 6px 16px; font-size: .92rem; }
 }
+h1, h2, h3, blockquote { overflow-wrap: anywhere; }

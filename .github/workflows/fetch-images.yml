@@ -1,0 +1,26 @@
+# One-time job: copies partner logos from each organisation's own website
+name: Fetch partner logos
+on:
+  push:
+    paths: [".github/workflows/fetch-images.yml"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p _build/logos
+          UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36"
+          get() { if curl -fsSL -A "$UA" "$1" -o "_build/logos/$2"; then echo "OK $2 $(stat -c%s _build/logos/$2) $(file -b _build/logos/$2)"; else echo "FAILED $2"; fi; }
+          get "https://golinketchum.com/wp-content/themes/golinketchum-theme/assets/logo.svg" golin-ketchum.svg
+          get "https://golinketchum.com/wp-content/themes/golinketchum-theme/assets/images/logo-footer.svg" golin-ketchum-footer.svg
+          get "https://www.taylorbennettfoundation.org/wp-content/uploads/2024/06/Frame-890-1.svg" taylor-bennett.svg
+          get "https://www.kcl.ac.uk/_GhbZtw_28d4b651-78fa-40b7-9fc4-b86694cf62c3/static/img/kcl-logo.svg" kcl.svg
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/fetch-images.yml
+          git add _build/logos
+          git commit -m "Add partner logo sources; remove one-time job"
+          git push

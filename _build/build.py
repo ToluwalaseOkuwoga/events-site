@@ -280,18 +280,19 @@ def people(lst):
         for f, n, r in lst)
 
 
-page("/about", "About | Whataboutisms", f"""    <section class="banner" style="background-image:url('/images/about-hero.jpg')">
-      <div class="wrap">
-        <h1>We hear enough senior leadership talk</h1>
+page("/about", "About | Whataboutisms", f"""    <section class="about-intro">
+      <div class="wrap about-intro-text">
+        <h1>We hear enough <span class="cyan">senior leadership talk</span></h1>
         <p>Whataboutisms platforms young communicators — students, interns, apprentices, trainees and junior professionals — to voice their opinions on the issues they actually care about, in the ways they actually care about.</p>
       </div>
+      <img class="about-photo" src="/images/about-hero.jpg" alt="Eyimofe Okuwoga speaking with the panel at a Whataboutisms event">
     </section>
 
-    <section class="light">
+    <section class="about-people">
       <div class="wrap">
-        <h2 class="section-title">Our people</h2>
-        <p class="intro">Communication pros by day, WAI team by night</p>
-        <div class="team">
+        <p class="about-label">OUR PEOPLE</p>
+        <h2 class="about-people-title">Communication pros by day, WAI team by night</h2>
+        <div class="about-team">
 {people(TEAM)}
         </div>
       </div>

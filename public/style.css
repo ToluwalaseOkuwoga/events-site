@@ -299,3 +299,4 @@ body.home header.site { background: #40011D; }
   .ask-form { flex-direction: column; }
   .ask-form input { font-size: 18px; }
 }
+#ask, #faqs { scroll-margin-top: 64px; }

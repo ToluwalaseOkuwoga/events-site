@@ -21,17 +21,25 @@
     return card;
   }
 
+  // Past event card for the sliding row: image, title, date (dd-mm-yy), description, "Learn more".
   function pastCard(ev) {
-    const card = el(ev.recap ? "a" : "div", "past");
-    if (ev.recap) card.href = ev.recap;
+    const card = el("article", "past-card");
     if (ev.image) { const img = el("img"); img.src = ev.image; img.alt = ev.title; img.loading = "lazy"; card.append(img); }
-    const body = el("div", "body");
-    body.append(el("h3", "", ev.title));
-    body.append(el("div", "meta", [fmt(ev.date, { day: "numeric", month: "short", year: "numeric" }), ev.location].filter(Boolean).join(" · ")));
-    if (ev.description) body.append(el("p", "", ev.description));
-    if (ev.recap) body.append(el("span", "more", "Learn more →"));
-    card.append(body);
+    card.append(el("h3", "", ev.title));
+    const [y, m, d] = ev.date.split("-");
+    card.append(el("div", "past-date", `${+d}-${m}-${y.slice(2)}`));
+    if (ev.description) card.append(el("p", "", ev.description));
+    if (ev.recap) { const a = el("a", "past-more", "Learn more"); a.href = ev.recap; card.append(a); }
     return card;
+  }
+
+  // Arrow buttons scroll the past-events row by roughly one card.
+  function setUpCarousel() {
+    const track = document.getElementById("past");
+    if (!track) return;
+    const step = () => (track.querySelector(".past-card")?.getBoundingClientRect().width || 300) + 32;
+    document.querySelector(".carousel-btn.prev")?.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
+    document.querySelector(".carousel-btn.next")?.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
   }
 
   fetch("/events.json", { cache: "no-cache" })
@@ -39,12 +47,13 @@
     .then(events => {
       const today = new Date().toISOString().slice(0, 10);
       const upcoming = events.filter(e => e.date >= today).sort((a, b) => a.date.localeCompare(b.date));
-      const past = events.filter(e => e.date < today).sort((a, b) => b.date.localeCompare(a.date));
+      const past = events.filter(e => e.date < today).sort((a, b) => a.date.localeCompare(b.date));
       const up = document.getElementById("upcoming");
       up.innerHTML = "";
       if (!upcoming.length) up.append(el("p", "empty", "New events are coming soon. Sign up below to be the first to hear about them."));
       upcoming.forEach(e => up.append(upcomingCard(e)));
       past.forEach(e => document.getElementById("past").append(pastCard(e)));
+      setUpCarousel();
     })
     .catch(() => { document.getElementById("upcoming").innerHTML = '<p class="empty">Events could not be loaded.</p>'; });
 })();

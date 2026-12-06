@@ -307,30 +307,26 @@ page("/about", "About | Whataboutisms", f"""    <section class="about-intro">
 
 
 # ---------------------------------------------------------------- EVENTS
-page("/events", "Events | Whataboutisms", f"""    <section class="banner" style="background-image:url('/images/events-hero.jpg')">
+page("/events", "Events | Whataboutisms", f"""    <section class="events-hero" style="background-image:url('/images/events-hero.jpg')">
       <div class="wrap">
         <blockquote>“Holy hell was it good!”</blockquote>
         <p>Richard Fogg, Co-MD, The Hoffman Agency UK</p>
       </div>
     </section>
 
-    <section class="light">
+    <section class="events-upcoming">
       <div class="wrap">
-        <h2 class="section-title">Upcoming events</h2>
+        <h2 class="events-heading">Upcoming events</h2>
         <div id="upcoming" class="events-grid"><p class="empty">Loading events…</p></div>
       </div>
     </section>
 
-    <section>
-      <div class="wrap">
-        <h2 class="section-title">Past events</h2>
-        <div id="past" class="past-grid"></div>
-      </div>
-    </section>
-
-    <section class="redbg">
-      <div class="wrap">
-{subscribe("Never miss an event", "Sign up to hear about our next events first.")}
+    <section class="light events-past">
+      <h2 class="events-heading">Past events</h2>
+      <div class="carousel">
+        <button class="carousel-btn prev" type="button" aria-label="Previous events">&larr;</button>
+        <div id="past" class="carousel-track"></div>
+        <button class="carousel-btn next" type="button" aria-label="More events">&rarr;</button>
       </div>
     </section>""", active="/events", description="Upcoming and past Whataboutisms debates and events.",
      scripts='  <script src="/events.js"></script>')

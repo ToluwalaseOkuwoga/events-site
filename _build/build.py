@@ -282,7 +282,6 @@ def people(lst):
 
 page("/about", "About | Whataboutisms", f"""    <section class="banner" style="background-image:url('/images/about-hero.jpg')">
       <div class="wrap">
-        <p class="eyebrow">About</p>
         <h1>We hear enough senior leadership talk</h1>
         <p>Whataboutisms platforms young communicators — students, interns, apprentices, trainees and junior professionals — to voice their opinions on the issues they actually care about, in the ways they actually care about.</p>
       </div>

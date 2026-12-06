@@ -300,3 +300,6 @@ body.home header.site { background: #40011D; }
   .ask-form input { font-size: 18px; }
 }
 #ask, #faqs { scroll-margin-top: 64px; }
+.photo-placeholder { width: 100%; aspect-ratio: 1; border-radius: 14px; margin-bottom: 14px; background: #ebe6df; }
+.banner h1 { max-width: 20ch; }
+.banner p { max-width: 62ch; }

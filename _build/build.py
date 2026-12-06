@@ -267,42 +267,33 @@ page("/", "Whataboutisms", f"""    <section class="wai-hero">
 
 # ---------------------------------------------------------------- ABOUT
 TEAM = [("eyimofe.png", "Eyimofe Okuwoga", "Founder"),
-        ("amber.png", "Amber Ellis", "Partnerships &amp; Events"),
-        ("tofunmi.png", "Tofunmi Akinde", "Online Content &amp; Social Media"),
-        ("joy.jpg", "Joy Anike Ilenreh", "Online Content &amp; Social Media"),
-        ("patrick.png", "Patrick Cooney", "Design &amp; Marketing")]
-BOARD = [("shanice.jpg", "Shanice Mears", "Co-Founder &amp; Head of Talent, The Elephant Room"),
-         ("maja.jpg", "Maja Šimunjak", "Professor of Journalism"),
-         ("greg.jpg", "Greg Double", "Creative Director, Burson"),
-         ("michael.jpg", "Michael Bartley", "Practice Director / Head of Cybersecurity, Brands2Life"),
-         ("richard.png", "Richard Fogg", "Co-MD, The Hoffman Agency UK")]
+        (None, "Salma Ali", "Partnerships"),
+        ("tofunmi.png", "Tofunmi Akinde", "Online and social"),
+        ("patrick.png", "Patrick Cooney", "Marketing")]
 
 
 def people(lst):
-    return "\n".join(f"""          <div class="person"><img src="/images/team/{f}" alt="{n}" loading="lazy"><b>{n}</b><span>{r}</span></div>"""
-                     for f, n, r in lst)
+    # A person without a photo yet (None) gets an empty placeholder box.
+    return "\n".join(
+        (f"""          <div class="person"><img src="/images/team/{f}" alt="{n}" loading="lazy"><b>{n}</b><span>{r}</span></div>""" if f else
+         f"""          <div class="person"><div class="photo-placeholder" aria-hidden="true"></div><b>{n}</b><span>{r}</span></div>""")
+        for f, n, r in lst)
 
 
 page("/about", "About | Whataboutisms", f"""    <section class="banner" style="background-image:url('/images/about-hero.jpg')">
       <div class="wrap">
         <p class="eyebrow">About</p>
-        <h1>We are Whataboutisms.</h1>
-        <p>Platforming the next generation of media and communications.</p>
+        <h1>We hear enough senior leadership talk</h1>
+        <p>Whataboutisms platforms young communicators — students, interns, apprentices, trainees and junior professionals — to voice their opinions on the issues they actually care about, in the ways they actually care about.</p>
       </div>
     </section>
 
     <section class="light">
       <div class="wrap">
         <h2 class="section-title">Our people</h2>
-        <p class="intro">Communications pros by day, WAI team by night.</p>
+        <p class="intro">Communication pros by day, WAI team by night</p>
         <div class="team">
 {people(TEAM)}
-        </div>
-
-        <h2 class="section-title">Advisory board</h2>
-        <p class="intro">Experienced media, PR and creative communications professionals dedicated to helping emerging talent reach their full potential.</p>
-        <div class="team">
-{people(BOARD)}
         </div>
       </div>
     </section>

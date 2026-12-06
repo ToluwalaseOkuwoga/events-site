@@ -223,7 +223,7 @@ footer.site .small a { display: inline; }
   header.site nav { gap: 6px 16px; font-size: .92rem; }
 }
 h1, h2, h3, blockquote { overflow-wrap: anywhere; }
-@media (max-width: 820px) { .friends-grid img:last-child { grid-column: 1 / -1; } }
+@media (max-width: 820px) { .friends-grid img:last-of-type { grid-column: 1 / -1; } }
 
 /* Substack sign-up box (one-step subscribe) */
 .signup-embed { background: #fff; border-radius: 14px; max-width: 480px; overflow: hidden; }
@@ -267,4 +267,10 @@ body.home header.site { background: #40011D; }
   .wai-hero-actions { margin-top: 28px; flex-direction: column; align-items: stretch; gap: 12px; }
   .wai-btn { text-align: center; }
   .wai-hero-note { margin-top: 20px; font-size: 14px; }
+}
+.friends-grid img[src$="partner-golin-ketchum.svg"] { width: 240px; }
+.friends-grid img[src$="partner-kcl.svg"] { height: 100px; width: auto; }
+@media (max-width: 820px) {
+  .friends-grid img[src$="partner-golin-ketchum.svg"] { width: 100%; max-width: 170px; }
+  .friends-grid img[src$="partner-kcl.svg"] { height: 70px; }
 }

@@ -174,9 +174,10 @@ faq_html = "\n".join(f"""        <details>
         </details>""" for q, a in FAQS)
 
 FRIEND_GRID = [
-    ("partner-milltown.png", "Milltown Partners"), None, ("partner-hoffman.png", "The Hoffman Agency"),
+    ("partner-milltown.png", "Milltown Partners"), ("partner-kcl.svg", "King's College London"), ("partner-hoffman.png", "The Hoffman Agency"),
     ("partner-prca.png", "PRCA"), "TITLE", ("partner-iabc.png", "IABC UK &amp; Ireland"),
-    ("partner-golin.png", "Golin"), ("partner-bt-group.png", "BT Group"), ("partner-hope-and-glory.png", "Hope&amp;Glory")]
+    ("partner-golin-ketchum.svg", "Golin Ketchum"), ("partner-bt-group.png", "BT Group"), ("partner-hope-and-glory.png", "Hope&amp;Glory"),
+    None, ("partner-taylor-bennett.png", "Taylor Bennett Foundation"), None]
 friend_cells = "\n".join(
     '          <h2 class="friends-title">Our friends</h2>' if c == "TITLE" else
     '          <div></div>' if c is None else

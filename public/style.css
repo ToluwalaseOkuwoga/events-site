@@ -327,3 +327,6 @@ body.home header.site { background: #40011D; }
   .about-people-title { margin-bottom: 50px; }
   .about-team { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 18px; }
 }
+/* About: all four people in one row on desktop */
+.about-team { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 50px 3vw; }
+@media (max-width: 820px) { .about-team { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 18px; } }

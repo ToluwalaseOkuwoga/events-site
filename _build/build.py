@@ -27,7 +27,7 @@ ICON_LINKEDIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="current
 ICON_INSTAGRAM = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.8" cy="7.2" r="1.1" fill="currentColor"/></svg>'
 
 
-def page(path, title, body, active="", description="", scripts=""):
+def page(path, title, body, active="", description="", scripts="", body_class=""):
     nav = "\n".join(
         f'        <a href="{href}"{" class=\"active\"" if href == active else ""}'
         f'{" target=\"_blank\" rel=\"noopener\"" if href.startswith("http") else ""}>{label}</a>'
@@ -43,10 +43,10 @@ def page(path, title, body, active="", description="", scripts=""):
   <link rel="icon" href="/images/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,400;125,700;125,800&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,700;100,800;125,400;125,700;125,800&family=DM+Sans:wght@400;500;700&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
 </head>
-<body>
+<body{f' class="{body_class}"' if body_class else ""}>
   <header class="site">
     <div class="wrap">
       <a href="/"><img src="/images/logo.png" alt="Whataboutisms home"></a>
@@ -182,14 +182,17 @@ friend_cells = "\n".join(
     '          <div></div>' if c is None else
     f'          <img src="/images/{c[0]}" alt="{c[1]}" loading="lazy">' for c in FRIEND_GRID)
 
-page("/", "Whataboutisms", f"""    <section class="hero">
-      <div class="hero-text">
-        <p class="eyebrow">So, whataboutisms?</p>
-        <h1>We hear enough senior leadership talk and CEO-speak</h1>
-        <p class="lead">Everyone—including those in the most junior-level roles—should have an opportunity to voice their opinions on issues they truly care about</p>
-        <a class="btn wide" href="/about">Learn more</a>
+page("/", "Whataboutisms", f"""    <section class="wai-hero">
+      <img class="wai-hero-glow" src="/images/hero-glow.png" alt="">
+      <div class="wrap wai-hero-inner">
+        <h1 class="wai-hero-title">what about<br><span class="wai-word" id="wai-word">IMC</span>?</h1>
+        <p class="wai-hero-lead">A platform for emerging communicators — and the questions the industry keeps not asking.</p>
+        <div class="wai-hero-actions">
+          <a href="/events" class="wai-btn wai-btn-green">What's on next</a>
+          <a href="/join-us" class="wai-btn wai-btn-outline">Take the mic</a>
+        </div>
+        <p class="wai-hero-note">Next room opens 12 February at Burson, London.</p>
       </div>
-      <div class="hero-img" style="background-image:url('/images/hero.jpg')" role="img" aria-label="A Whataboutisms audience at an event"></div>
     </section>
 
     <section class="light impact">
@@ -230,7 +233,18 @@ page("/", "Whataboutisms", f"""    <section class="hero">
         <p>Sign up with your email address to receive news and updates</p>
         {signup_form("on-red")}
       </div>
-    </section>""", active="/")
+    </section>""", active="/", body_class="home", scripts="""  <script>
+    // Rotates the word in "what about ___?" every 2.4 seconds.
+    (function () {
+      var words = ["IMC", "introverts", "the job market", "AI", "newspapers", "office politics"];
+      var el = document.getElementById("wai-word"), i = 0;
+      if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      setInterval(function () {
+        el.classList.add("out");
+        setTimeout(function () { i = (i + 1) % words.length; el.textContent = words[i]; el.classList.remove("out"); }, 220);
+      }, 2400);
+    })();
+  </script>""")
 
 
 # ---------------------------------------------------------------- ABOUT

@@ -43,7 +43,7 @@
         <div class="subscribe-box">
           <h3>Never miss an event</h3>
           <p style="margin:0 0 10px">Sign up to hear about our next events first.</p>
-          <iframe src="https://www.sowhataboutisms.com/embed" scrolling="no" title="Subscribe to SoWhat, the Whataboutisms newsletter"></iframe>
+          <iframe class="lazy-embed" data-src="https://www.sowhataboutisms.com/embed" scrolling="no" title="Subscribe to SoWhat, the Whataboutisms newsletter"></iframe>
           <p style="margin:6px 0 0;font-size:.85rem;color:#666">We value and respect your privacy.</p>
         </div>
       </div>
@@ -57,7 +57,7 @@
           <h2>Would you like to stay in touch?</h2>
           <p>Sign up with your email address to receive news and monthly updates.</p>
           <div class="signup-embed ">
-          <iframe src="https://www.sowhataboutisms.com/embed" title="Subscribe to SoWhat, the Whataboutisms newsletter" scrolling="no" loading="lazy"></iframe>
+          <iframe class="lazy-embed" data-src="https://www.sowhataboutisms.com/embed" title="Subscribe to SoWhat, the Whataboutisms newsletter" scrolling="no"></iframe>
         </div>
           <p class="privacy">We value and respect your privacy.</p>
         </div>
@@ -84,6 +84,7 @@
     </div>
   </footer>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script src="/embeds.js"></script>
 
 </body>
 </html>

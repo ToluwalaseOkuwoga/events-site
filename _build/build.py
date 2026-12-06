@@ -18,7 +18,7 @@ NAV = [("About", "/about"), ("Events", "/events"), ("Partner", "/partner"),
 def signup_form(extra_class=""):
     """Substack's own sign-up box for SoWhat: people subscribe in one step, right on the page."""
     return f'''<div class="signup-embed {extra_class}">
-          <iframe src="{NEWSLETTER}" title="Subscribe to SoWhat, the Whataboutisms newsletter" scrolling="no" loading="lazy"></iframe>
+          <iframe class="lazy-embed" data-src="{NEWSLETTER}" title="Subscribe to SoWhat, the Whataboutisms newsletter" scrolling="no"></iframe>
         </div>'''
 
 
@@ -91,6 +91,7 @@ def page(path, title, body, active="", description="", scripts="", body_class=""
     </div>
   </footer>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script src="/embeds.js"></script>
 {scripts}
 </body>
 </html>
@@ -107,7 +108,7 @@ def subscribe(heading="Would you like to stay in touch?",
     return f"""        <div class="subscribe-box">
           <h3>{heading}</h3>
           <p style="margin:0 0 10px">{text}</p>
-          <iframe src="{NEWSLETTER}" scrolling="no" title="Subscribe to SoWhat, the Whataboutisms newsletter"></iframe>
+          <iframe class="lazy-embed" data-src="{NEWSLETTER}" scrolling="no" title="Subscribe to SoWhat, the Whataboutisms newsletter"></iframe>
           <p style="margin:6px 0 0;font-size:.85rem;color:#666">We value and respect your privacy.</p>
         </div>"""
 
@@ -134,7 +135,7 @@ def subscribe(heading="Would you like to stay in touch?",
     <h1>We'll be back soon.</h1>
     <p class="holding-text">Our new website is on its way. In the meantime, sign up to hear about our next events, or say hello at <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
     <div class="holding-signup">
-      <iframe src="{NEWSLETTER}" title="Subscribe to SoWhat, the Whataboutisms newsletter" scrolling="no"></iframe>
+      <iframe class="lazy-embed" data-src="{NEWSLETTER}" title="Subscribe to SoWhat, the Whataboutisms newsletter" scrolling="no"></iframe>
     </div>
     <div class="socials holding-socials">
       <a href="https://www.linkedin.com/company/whataboutismsevents" target="_blank" rel="noopener" aria-label="LinkedIn">{ICON_LINKEDIN}</a>
@@ -142,6 +143,7 @@ def subscribe(heading="Would you like to stay in touch?",
     </div>
   </main>
   <img class="holding-wordmark" src="/images/wordmark.png" alt="whataboutisms">
+  <script src="/embeds.js"></script>
 </body>
 </html>
 """, encoding="utf-8")

@@ -127,7 +127,7 @@
           <h2>Would you like to stay in touch?</h2>
           <p>Sign up with your email address to receive news and monthly updates.</p>
           <div class="signup-embed ">
-          <iframe src="https://www.sowhataboutisms.com/embed" title="Subscribe to SoWhat, the Whataboutisms newsletter" scrolling="no" loading="lazy"></iframe>
+          <iframe class="lazy-embed" data-src="https://www.sowhataboutisms.com/embed" title="Subscribe to SoWhat, the Whataboutisms newsletter" scrolling="no"></iframe>
         </div>
           <p class="privacy">We value and respect your privacy.</p>
         </div>
@@ -154,6 +154,7 @@
     </div>
   </footer>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script src="/embeds.js"></script>
   <script>
     // Opens the visitor's email app with their enquiry addressed to Whataboutisms.
     document.getElementById("partner-form").addEventListener("submit", function (e) {

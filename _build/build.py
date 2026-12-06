@@ -190,7 +190,7 @@ page("/", "Whataboutisms", f"""    <section class="wai-hero">
         <p class="wai-hero-lead">A platform for emerging communicators — and the questions the industry keeps not asking.</p>
         <div class="wai-hero-actions">
           <a href="/events" class="wai-btn wai-btn-green">What's on next</a>
-          <a href="/join-us" class="wai-btn wai-btn-outline">Take the mic</a>
+          <a href="#ask" class="wai-btn wai-btn-outline">Take the mic</a>
         </div>
         <p class="wai-hero-note">Next room opens 12 February at Burson, London.</p>
       </div>
@@ -221,10 +221,19 @@ page("/", "Whataboutisms", f"""    <section class="wai-hero">
       </div>
     </section>
 
-    <section class="light faq-section">
-      <div class="wrap faq-wrap">
-        <h2 class="faq-title">FAQs</h2>
-{faq_html}
+    <section class="ask" id="ask">
+      <img class="ask-glow" src="/images/hero-glow.png" alt="">
+      <div class="wrap ask-inner">
+        <h2 class="ask-title">what about <span class="ask-blank" aria-hidden="true"></span>?</h2>
+        <p class="ask-lead">Finish the sentence. If enough people ask the same thing, it becomes an event.</p>
+        <form class="ask-form" id="ask-form">
+          <label for="ask-q" class="sr-only">Your question</label>
+          <input id="ask-q" name="question" type="text" placeholder="your question" required maxlength="200">
+          <button type="submit" class="wai-btn wai-btn-green">Send it</button>
+        </form>
+        <label for="ask-email" class="sr-only">Your email (optional)</label>
+        <input id="ask-email" class="ask-email" name="email" type="email" placeholder="your email (optional)">
+        <p class="ask-note">Optional: your email, if you want to know when we tackle it.</p>
       </div>
     </section>
 
@@ -245,6 +254,18 @@ page("/", "Whataboutisms", f"""    <section class="wai-hero">
         setTimeout(function () { i = (i + 1) % words.length; el.textContent = words[i]; el.classList.remove("out"); }, 220);
       }, 2400);
     })();
+
+    // "Finish the sentence": opens the visitor's email app with their question addressed to Whataboutisms.
+    document.getElementById("ask-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var q = document.getElementById("ask-q").value.trim();
+      var em = document.getElementById("ask-email").value.trim();
+      if (!q) return;
+      var subject = "What about " + q.replace(/[?]+$/, "") + "?";
+      var NL = String.fromCharCode(10);
+      var body = "My question for Whataboutisms:" + NL + NL + "What about " + q.replace(/[?]+$/, "") + "?" + NL + (em ? NL + "Let me know when you tackle it: " + em + NL : "");
+      window.location.href = "mailto:info@whataboutisms.org?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    });
   </script>""")
 
 
@@ -287,6 +308,13 @@ page("/about", "About | Whataboutisms", f"""    <section class="banner" style="b
         <div class="team">
 {people(BOARD)}
         </div>
+      </div>
+    </section>
+
+    <section class="light faq-section" id="faqs">
+      <div class="wrap faq-wrap">
+        <h2 class="faq-title">FAQs</h2>
+{faq_html}
       </div>
     </section>""", active="/about", description="Meet the Whataboutisms team and advisory board.")
 

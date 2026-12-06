@@ -34,7 +34,7 @@
         <p class="wai-hero-lead">A platform for emerging communicators — and the questions the industry keeps not asking.</p>
         <div class="wai-hero-actions">
           <a href="/events" class="wai-btn wai-btn-green">What's on next</a>
-          <a href="/join-us" class="wai-btn wai-btn-outline">Take the mic</a>
+          <a href="#ask" class="wai-btn wai-btn-outline">Take the mic</a>
         </div>
         <p class="wai-hero-note">Next room opens 12 February at Burson, London.</p>
       </div>
@@ -76,29 +76,19 @@
       </div>
     </section>
 
-    <section class="light faq-section">
-      <div class="wrap faq-wrap">
-        <h2 class="faq-title">FAQs</h2>
-        <details>
-          <summary>Are we just all about debates?</summary>
-          <p>No way! We love our debates but we are more. Think of us as a playground for critical thinking where upcoming communication pros can discuss and challenge ideas in a safe space. We've got workshops, networking events, and tons of opportunities to flex creative thinking.</p>
-        </details>
-        <details>
-          <summary>How can I get involved if I'm just starting out?</summary>
-          <p>Oh, you're EXACTLY who we're here for. Get in here if you're a junior comms or media pro, and this includes students and interns. Basically, anyone with under 4 years in marketing, media, comms or creative roles.</p>
-        </details>
-        <details>
-          <summary>I'm not a 'junior'. Is Whataboutisms for me?</summary>
-          <p>We are also interested in hearing from people who care about shaping the next generation of communicators, so get in touch if that's you!</p>
-        </details>
-        <details>
-          <summary>Are you affiliated with any agency or company?</summary>
-          <p>We're like that cool friend who's friends with everyone but tied down to no one. While we're not affiliated with any specific agency or organisation, we collaborate with amazing host partners. Interested in partnering? We're all ears! Drop us an email at <a href="mailto:info@whataboutisms.org">info@whataboutisms.org</a>, and let's chat!</p>
-        </details>
-        <details>
-          <summary>What if my Q is not FA'ed?</summary>
-          <p>Drop us a line at <a href="mailto:info@whataboutisms.org">info@whataboutisms.org</a> and we'll reply to you directly!</p>
-        </details>
+    <section class="ask" id="ask">
+      <img class="ask-glow" src="/images/hero-glow.png" alt="">
+      <div class="wrap ask-inner">
+        <h2 class="ask-title">what about <span class="ask-blank" aria-hidden="true"></span>?</h2>
+        <p class="ask-lead">Finish the sentence. If enough people ask the same thing, it becomes an event.</p>
+        <form class="ask-form" id="ask-form">
+          <label for="ask-q" class="sr-only">Your question</label>
+          <input id="ask-q" name="question" type="text" placeholder="your question" required maxlength="200">
+          <button type="submit" class="wai-btn wai-btn-green">Send it</button>
+        </form>
+        <label for="ask-email" class="sr-only">Your email (optional)</label>
+        <input id="ask-email" class="ask-email" name="email" type="email" placeholder="your email (optional)">
+        <p class="ask-note">Optional: your email, if you want to know when we tackle it.</p>
       </div>
     </section>
 
@@ -158,6 +148,18 @@
         setTimeout(function () { i = (i + 1) % words.length; el.textContent = words[i]; el.classList.remove("out"); }, 220);
       }, 2400);
     })();
+
+    // "Finish the sentence": opens the visitor's email app with their question addressed to Whataboutisms.
+    document.getElementById("ask-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var q = document.getElementById("ask-q").value.trim();
+      var em = document.getElementById("ask-email").value.trim();
+      if (!q) return;
+      var subject = "What about " + q.replace(/[?]+$/, "") + "?";
+      var NL = String.fromCharCode(10);
+      var body = "My question for Whataboutisms:" + NL + NL + "What about " + q.replace(/[?]+$/, "") + "?" + NL + (em ? NL + "Let me know when you tackle it: " + em + NL : "");
+      window.location.href = "mailto:info@whataboutisms.org?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    });
   </script>
 </body>
 </html>

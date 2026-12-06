@@ -274,3 +274,28 @@ body.home header.site { background: #40011D; }
   .friends-grid img[src$="partner-golin-ketchum.svg"] { width: 100%; max-width: 170px; }
   .friends-grid img[src$="partner-kcl.svg"] { height: 70px; }
 }
+
+/* ===== "what about ___? Finish the sentence" (home) ===== */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ask { position: relative; overflow: hidden; background: #40011D; padding: 140px 0; }
+.ask-glow { position: absolute; left: -160px; bottom: -240px; width: 620px; max-width: none; opacity: .3; pointer-events: none; }
+.ask-inner { position: relative; max-width: 1440px; padding: 0 80px; }
+.ask-title { font-family: "Archivo", sans-serif; font-stretch: 100%; font-weight: 800; color: #FF1801; font-size: clamp(52px, 8.4vw, 120px); letter-spacing: -0.045em; line-height: .95; overflow-wrap: normal; }
+.ask-blank { display: inline-block; width: 1.6em; border-bottom: 8px solid #0BFF94; vertical-align: baseline; }
+.ask-lead { font-family: "DM Sans", sans-serif; margin: 44px 0 0; max-width: 760px; font-size: clamp(19px, 1.9vw, 26px); line-height: 1.4; color: #F7F1EA; }
+.ask-form { margin-top: 40px; display: flex; gap: 16px; max-width: 860px; }
+.ask-form input, .ask-email { flex: 1; min-width: 0; font-family: "DM Sans", sans-serif; font-size: 20px; padding: 20px 26px; border-radius: 999px; border: 2px solid #8C6472; background: transparent; color: #FFFDFB; }
+.ask-form input::placeholder, .ask-email::placeholder { color: #C9A8B4; }
+.ask-form input:focus, .ask-email:focus { outline: none; border-color: #0BFF94; }
+.ask-form button { border: none; cursor: pointer; flex: none; }
+.ask-email { display: block; width: 100%; max-width: 520px; margin-top: 16px; font-size: 17px; padding: 16px 24px; }
+.ask-note { font-family: "DM Sans", sans-serif; margin: 14px 0 0; font-size: 16px; color: #C9A8B4; }
+@media (max-width: 820px) {
+  .ask { padding: 72px 0; }
+  .ask-inner { padding: 0 28px; }
+  .ask-glow { width: 360px; left: -120px; bottom: -140px; }
+  .ask-blank { border-bottom-width: 5px; }
+  .ask-lead { margin-top: 28px; }
+  .ask-form { flex-direction: column; }
+  .ask-form input { font-size: 18px; }
+}

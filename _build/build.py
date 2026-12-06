@@ -43,7 +43,7 @@ def page(path, title, body, active="", description="", scripts="", body_class=""
   <link rel="icon" href="/images/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,700;100,800;125,400;125,700;125,800&family=DM+Sans:wght@400;500;700&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,700;100,800;125,400;125,700;125,800&family=DM+Sans:wght@400;500;700&family=Manrope:wght@400;500&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body{f' class="{body_class}"' if body_class else ""}>
@@ -424,7 +424,7 @@ recap("/whataboutthejobmarket", "#WhataboutTheJobMarket", "16th September, 2026 
 POSTS = [
     ("/blog/the-why-of-wai-reflecting-on-one-year-of-whataboutisms",
      "The why of WAI: reflecting on one year of Whataboutisms", "Eyimofe Okuwoga", "28 July 2025", "blog/why-of-wai.jpg",
-     "Founder Eyimofe Okuwoga looks back on how Whataboutisms started and what its first year taught us.", [
+     "", [
         "There are often things you attribute to hard work and others, undoubtedly, to good fortune. Whataboutisms was founded on the thinnest miracle: Elizabeth Bannuka, founder of BME PR Pros, would deliver a DEI workshop at my employer, CCGroup, and I would hijack her after the session to talk about this idea I'd had. The idea itself wasn't revolutionary; it was a debate of comms people, by comms people, for comms people. But the name? I outdid myself, I thought at the time. For context, Whataboutism is the technique or practice of responding to an accusation or difficult question by making a counter-accusation or raising a different issue.",
         "Apart from a self-proclaimed (now confirmed by some others) single-use genius on this issue, I had no other direction. Elizabeth asked me to put a call in her diary. Led by her, we ended the call with a clear idea of what Whataboutisms would be: a platform focused on young (now 'emerging', as newness is sometimes divisible from age) communication pros. The concept of senior agency leadership arguing about anything would either be good comedy or an economic disaster, or both; in any case, it offers the least altruistic value.",
         "CCGroup, a Hoffman Agency, was the natural home for our first event, having co-opted fellow CCGroupies Richard Fogg, then CEO (who has assumed a co-MD title post-acquisition), as an advisory board member, and Amber Ellis (events/partnerships) and Patrick Cooney (marketing) as team members. It was titled WhataboutAI. I'm just as proud of the 'Whatabout' naming system as I am of the name itself.",
@@ -465,24 +465,21 @@ for path, title, author, date, img, summary, paras in POSTS:
 {body}
       </div>
     </section>""", active="/blog", description=summary)
-    cards.append(f"""          <a class="post" href="{path}">
-            <img src="/images/{img}" alt="" loading="lazy">
-            <div class="body">
-              <div class="meta">{author} · {date}</div>
-              <h3>{title}</h3>
-              <p>{summary}</p>
-              <span class="more">Read more →</span>
+    from datetime import datetime
+    dmy = datetime.strptime(date, "%d %B %Y").strftime("%d/%m/%Y")
+    excerpt = f"\n              <p class=\"bl-excerpt\">{summary}</p>" if summary else ""
+    cards.append(f"""          <article class="bl-row">
+            <a class="bl-img" href="{path}"><img src="/images/{img}" alt="{title}" loading="lazy"></a>
+            <div class="bl-text">
+              <p class="bl-date">{dmy}</p>
+              <h2><a href="{path}">{title}</a></h2>{excerpt}
+              <a class="bl-more" href="{path}">Read More</a>
             </div>
-          </a>""")
+          </article>""")
 
-page("/blog", "Blog | Whataboutisms", f"""    <section class="light">
-      <div class="wrap">
-        <p class="eyebrow">Blog</p>
-        <h1 class="section-title" style="font-size:clamp(2.2rem,5vw,3.6rem)">From the WAI team</h1>
-        <div class="posts">
+page("/blog", "Blog | Whataboutisms", f"""    <section class="bl-list">
+      <div class="wrap bl-wrap">
 {chr(10).join(cards)}
-        </div>
-        <p style="margin-top:50px" class="intro">For more stories on marketing, communications and culture, read <a href="https://www.sowhataboutisms.com/" target="_blank" rel="noopener"><b>SoWhat</b></a>, our magazine.</p>
       </div>
     </section>""", active="/blog", description="News and reflections from the Whataboutisms team.")
 

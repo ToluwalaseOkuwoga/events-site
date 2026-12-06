@@ -47,7 +47,7 @@
     .then(events => {
       const today = new Date().toISOString().slice(0, 10);
       const upcoming = events.filter(e => e.date >= today).sort((a, b) => a.date.localeCompare(b.date));
-      const past = events.filter(e => e.date < today).sort((a, b) => a.date.localeCompare(b.date));
+      const past = events.filter(e => e.date < today).sort((a, b) => b.date.localeCompare(a.date)); // newest first
       const up = document.getElementById("upcoming");
       up.innerHTML = "";
       if (!upcoming.length) up.append(el("p", "empty", "New events are coming soon. Sign up below to be the first to hear about them."));

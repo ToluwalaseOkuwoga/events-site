@@ -11,9 +11,8 @@ OUT = Path(__file__).resolve().parent.parent / "public"
 NEWSLETTER = "https://www.sowhataboutisms.com/embed"
 EMAIL = "info@whataboutisms.org"
 
-NAV = [("Join us", "/join-us"), ("About", "/about"), ("Events", "/events"), ("Speakers", "/speakers"),
-       ("Partner", "/partner"), ("Contact", "/contact"), ("Blog", "/blog"),
-       ("Magazine", "https://www.sowhataboutisms.com/")]
+NAV = [("About", "/about"), ("Events", "/events"), ("Partner", "/partner"),
+       ("Speakers", "/speakers"), ("Blog", "/blog"), ("Join us", "/join-us")]
 
 
 def signup_form(extra_class=""):

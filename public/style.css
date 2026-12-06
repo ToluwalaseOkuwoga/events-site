@@ -473,3 +473,52 @@ a.sp-person:hover .sp-name { text-decoration: underline; }
   .sp-name { font-size: 17px; }
 }
 @media (max-width: 420px) { .sp-grid { grid-template-columns: 1fr; } .sp-pic { height: 300px; } }
+
+/* ===== Join us page, matched to the Squarespace design ===== */
+.ju, .ju-social { background: var(--cream); color: #050124; }
+.ju { padding: 110px 0 90px; }
+.ju-wrap { max-width: 1440px; padding-left: 4vw; padding-right: 4vw; }
+.ju-title { font-size: clamp(2.6rem, 6.4vw, 6rem); color: #050124; max-width: 15ch; line-height: 1; }
+.ju-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 8vw; margin-top: 90px; align-items: start; }
+.ju-form { font-family: "Poppins", sans-serif; }
+.ju-label { font-size: 1.15rem; margin: 0 0 8px; }
+.ju-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ju-form label, .ju-form legend { font-size: 1.15rem; display: block; }
+.ju-two label { font-size: 1.05rem; }
+.ju-form em { font-style: normal; color: #555; margin-left: 6px; }
+.ju-form input[type=text], .ju-form input[type=email], .ju-form input[type=tel], .ju-form textarea { display: block; width: 100%; box-sizing: border-box; border: 0; border-bottom: 1.5px solid #8a8799; background: transparent; padding: 18px 2px 10px; font: inherit; font-size: 1.05rem; color: #050124; margin-top: 4px; }
+.ju-form textarea { resize: vertical; }
+.ju-form input:focus, .ju-form textarea:focus { outline: none; border-bottom-color: var(--red); }
+.ju-field { margin-top: 36px; border: 0; padding: 0; }
+.ju-form fieldset legend { padding: 0; margin-bottom: 14px; }
+.ju-chips { display: flex; flex-wrap: wrap; gap: 14px 22px; }
+.ju-chip { font-size: 1.05rem !important; cursor: pointer; }
+.ju-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ju-chip span { display: inline-block; border: 1.5px solid #050124; padding: 5px 16px; }
+.ju-chip input:checked + span { background: #050124; color: var(--cream); }
+.ju-chip input:focus-visible + span { outline: 2px solid var(--red); outline-offset: 2px; }
+.ju-submit { margin-top: 36px; background: #E8392A; color: #fff; border: 0; border-radius: 10px; padding: 22px 34px; font: inherit; font-size: 1.15rem; cursor: pointer; }
+.ju-submit:hover { opacity: .92; }
+.ju-welcome h2 { color: #E8392A; font-size: clamp(2.2rem, 4.4vw, 4rem); line-height: 1.05; margin-bottom: 50px; }
+.ju-welcome p, .ju-welcome li { font-family: var(--display); font-stretch: 125%; font-weight: 400; font-size: clamp(1rem, 1.35vw, 1.25rem); line-height: 1.6; }
+.ju-welcome p { margin: 0 0 22px; }
+.ju-welcome ul { margin: 0 0 22px; padding-left: 40px; }
+.ju-welcome li { margin-bottom: 10px; }
+.ju-social { padding: 80px 0 120px; }
+.ju-social-head { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 90px; }
+.ju-social-head h2 { font-family: var(--display); font-stretch: 125%; font-weight: 400; font-size: clamp(2rem, 4vw, 3.6rem); color: #050124; }
+.ju-icons { display: flex; gap: 22px; }
+.ju-icons a { color: #050124; }
+.ju-icons svg { width: 52px; height: 52px; }
+.ju-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.ju-photos img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+@media (max-width: 900px) {
+  .ju { padding: 60px 0; }
+  .ju-grid { grid-template-columns: 1fr; gap: 60px; margin-top: 50px; }
+  .ju-welcome { order: -1; }
+  .ju-two { grid-template-columns: 1fr; gap: 0; }
+  .ju-two label + label { margin-top: 24px; }
+  .ju-social-head { margin-bottom: 40px; }
+  .ju-icons svg { width: 38px; height: 38px; }
+  .ju-photos { grid-template-columns: 1fr; }
+}

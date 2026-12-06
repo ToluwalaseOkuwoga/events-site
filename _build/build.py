@@ -333,34 +333,88 @@ page("/events", "Events | Whataboutisms", f"""    <section class="events-hero" s
 
 
 # ---------------------------------------------------------------- JOIN US
-page("/join-us", "Join us | Whataboutisms", f"""    <section class="redbg">
-      <div class="wrap narrow">
-        <p class="eyebrow" style="color:var(--cream)">Join us</p>
-        <h1 class="section-title" style="font-size:clamp(2.2rem,5vw,3.6rem)">Want to join the WAI community?</h1>
-        <h2 style="font-size:1.4rem;margin:34px 0 16px">Welcome to Wai &amp; Friends</h2>
-        <p class="intro">Starting out in communications can feel isolating. You're building your career, learning the ropes, and trying to find your people in an industry that can feel cliquey and hard to break into. It's tough when everyone around you seems further ahead, or when you just want to meet someone who's navigating the same challenges as you.</p>
-        <p class="intro"><b>That's where we come in.</b></p>
-        <p class="intro">Wai &amp; Friends is a casual community for young professionals in communications who are figuring it out, building their careers, and looking for people who get it. No hierarchies, no awkward networking scripts, just real connections with people at the same stage as you.</p>
-        <h3 style="font-size:1.2rem;margin:30px 0 10px">What we offer</h3>
-        <ul class="intro">
-          <li>A space to meet like-minded professionals in your field</li>
-          <li>Exclusive training sessions, workshops, and events</li>
-          <li>A community that actually feels like community</li>
-        </ul>
-        <p class="intro">Whether you're in PR, social media, branding, or still figuring out which corner of comms feels right, you're welcome here. Come for the insights, stay for the friendships.</p>
-      </div>
-      <div class="wrap">
-        <div class="photos">
-          <img src="/images/join-1.jpg" alt="Wai &amp; Friends community event" loading="lazy">
-          <img src="/images/join-2.jpg" alt="Wai &amp; Friends community event" loading="lazy">
-          <img src="/images/join-3.jpg" alt="Wai &amp; Friends community event" loading="lazy">
+page("/join-us", "Join us | Whataboutisms", f"""    <section class="ju">
+      <div class="wrap ju-wrap">
+        <h1 class="ju-title">Want to join the WAI community?</h1>
+        <div class="ju-grid">
+          <form class="ju-form" id="join-form">
+            <p class="ju-label">Name</p>
+            <div class="ju-two">
+              <label>First Name <em>(required)</em><input type="text" name="first" required></label>
+              <label>Last Name <em>(required)</em><input type="text" name="last" required></label>
+            </div>
+            <label class="ju-field">Email <em>(required)</em><input type="email" name="email" required></label>
+            <label class="ju-field">Phone (to join the WAI Whatsapp group) <em>(required)</em><input type="tel" name="phone" required></label>
+            <fieldset class="ju-field">
+              <legend>What industry do you work in or want to work in?</legend>
+              <div class="ju-chips">
+              <label class="ju-chip"><input type="checkbox" name="industry" value="Advertising"><span>Advertising</span></label>
+              <label class="ju-chip"><input type="checkbox" name="industry" value="Internal Comms"><span>Internal Comms</span></label>
+              <label class="ju-chip"><input type="checkbox" name="industry" value="External Comms"><span>External Comms</span></label>
+              <label class="ju-chip"><input type="checkbox" name="industry" value="Marketing"><span>Marketing</span></label>
+              <label class="ju-chip"><input type="checkbox" name="industry" value="Digital Media"><span>Digital Media</span></label>
+              <label class="ju-chip"><input type="checkbox" name="industry" value="Public Affairs"><span>Public Affairs</span></label>
+              <label class="ju-chip"><input type="checkbox" name="industry" value="Other"><span>Other</span></label>
+              </div>
+            </fieldset>
+            <label class="ju-field">What is your role (if applicable)<textarea name="role" rows="4"></textarea></label>
+            <fieldset class="ju-field">
+              <legend>Years of experience</legend>
+              <div class="ju-chips">
+              <label class="ju-chip"><input type="radio" name="years" value="0 - 1 years"><span>0 - 1 years</span></label>
+              <label class="ju-chip"><input type="radio" name="years" value="2 - 3 years"><span>2 - 3 years</span></label>
+              <label class="ju-chip"><input type="radio" name="years" value="3 - 4 years"><span>3 - 4 years</span></label>
+              <label class="ju-chip"><input type="radio" name="years" value="5 years +"><span>5 years +</span></label>
+              </div>
+            </fieldset>
+            <button type="submit" class="ju-submit">Submit</button>
+          </form>
+          <div class="ju-welcome">
+            <h2>Welcome to Wai &amp; Friends</h2>
+            <p>Starting out in communications can feel isolating. You're building your career, learning the ropes, and trying to find your people in an industry that can feel cliquey and hard to break into. It's tough when everyone around you seems further ahead, or when you just want to meet someone who's navigating the same challenges as you.</p>
+            <p>That's where we come in.</p>
+            <p>Wai &amp; Friends is a casual community for young professionals in communications who are figuring it out, building their careers, and looking for people who get it. No hierarchies, no awkward networking scripts, just real connections with people at the same stage as you.</p>
+            <p><strong>What We Offer:</strong></p>
+            <ul>
+              <li>A space to meet like-minded professionals in your field</li>
+              <li>Exclusive training sessions, workshops, and events</li>
+              <li>A community that actually feels like community</li>
+            </ul>
+            <p>Whether you're in PR, social media, branding, or still figuring out which corner of comms feels right, you're welcome here. Come for the insights, stay for the friendships.</p>
+          </div>
         </div>
-{subscribe("Join Wai &amp; Friends", "Sign up with your email address to hear about community meet-ups, workshops and events.")}
-        <h3 style="font-size:1.2rem;margin:44px 0 12px">Follow us on social</h3>
-        <p><a class="btn" href="https://www.linkedin.com/company/whataboutismsevents" target="_blank" rel="noopener">LinkedIn</a>
-           <a class="btn" href="https://www.instagram.com/whataboutismsevents/" target="_blank" rel="noopener" style="margin-left:10px">Instagram</a></p>
       </div>
-    </section>""", active="/join-us", description="Join Wai & Friends, the Whataboutisms community for emerging communicators.")
+    </section>
+
+    <section class="ju-social">
+      <div class="wrap ju-wrap">
+        <div class="ju-social-head">
+          <h2>Follow Us on Social</h2>
+          <div class="ju-icons">
+            <a href="https://www.linkedin.com/company/whataboutismsevents" target="_blank" rel="noopener" aria-label="LinkedIn">{ICON_LINKEDIN}</a>
+            <a href="https://www.instagram.com/whataboutismsevents/" target="_blank" rel="noopener" aria-label="Instagram">{ICON_INSTAGRAM}</a>
+          </div>
+        </div>
+        <div class="ju-photos">
+          <img src="/images/join-1.jpg" alt="The Whataboutisms team" loading="lazy">
+          <img src="/images/join-2.jpg" alt="Audience applauding at a Whataboutisms event" loading="lazy">
+          <img src="/images/join-3.jpg" alt="Panellists at a Whataboutisms event" loading="lazy">
+        </div>
+      </div>
+    </section>""", active="/join-us", description="Join Wai & Friends, the Whataboutisms community for emerging communicators.",
+     scripts="""  <script>
+    // Sends the sign-up to info@whataboutisms.org through the visitor's email app.
+    document.getElementById("join-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = e.target, NL = String.fromCharCode(10);
+      var industries = Array.prototype.map.call(f.querySelectorAll('input[name="industry"]:checked'), function (x) { return x.value; }).join(", ");
+      var years = (f.querySelector('input[name="years"]:checked') || {}).value || "";
+      var name = f.first.value.trim() + " " + f.last.value.trim();
+      var body = "Name: " + name + NL + "Email: " + f.email.value.trim() + NL + "Phone (WhatsApp group): " + f.phone.value.trim() + NL +
+                 "Industry: " + industries + NL + "Role: " + f.role.value.trim() + NL + "Years of experience: " + years + NL;
+      window.location.href = "mailto:info@whataboutisms.org?subject=" + encodeURIComponent("Join Wai & Friends: " + name) + "&body=" + encodeURIComponent(body);
+    });
+  </script>""")
 
 
 # ---------------------------------------------------------------- CONTACT

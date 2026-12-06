@@ -522,3 +522,27 @@ a.sp-person:hover .sp-name { text-decoration: underline; }
   .ju-icons svg { width: 38px; height: 38px; }
   .ju-photos { grid-template-columns: 1fr; }
 }
+
+/* ===== Fonts from the Canva partner prospectus =====
+   Headings: Agrandir Grand (needs a web licence from Pangram Pangram). Until its files are
+   added to /fonts and the @font-face below is switched on, the wide Archivo lookalike is used.
+   Labels and card headings: Archivo Narrow (free, Google Fonts). Body text: DM Sans. */
+/*
+@font-face { font-family: "Agrandir Grand"; src: url("/fonts/AgrandirGrand-Heavy.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Agrandir Grand"; src: url("/fonts/AgrandirGrand-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+*/
+:root { --display: "Agrandir Grand", "Archivo", "Arial Black", sans-serif; --narrow: "Archivo Narrow", "Archivo", sans-serif; }
+
+/* Small labels (eyebrows) in Archivo Narrow, as in the prospectus */
+.p-eb, .about-label, .eyebrow, .events-hero p, footer.site .footer-col h4 { font-family: var(--narrow); font-stretch: normal; }
+.p-eb { font-weight: 700; letter-spacing: .16em; }
+.about-label { font-weight: 600; letter-spacing: .12em; }
+
+/* Card and list headings in Archivo Narrow Bold */
+.p-card h3, .p-row h3, .p-steps h3, .sp-name, .sp-card h3, .person b, .past-card h3, .post h3, .p-stat span, .stat span {
+  font-family: var(--narrow); font-stretch: normal; letter-spacing: -0.01em;
+}
+.p-card h3, .p-row h3, .p-steps h3, .sp-card h3, .past-card h3, .post h3 { font-weight: 700; }
+.sp-name, .person b { font-weight: 700; }
+.p-card h3 { font-size: clamp(30px, 2.8vw, 42px); }
+.p-row h3, .p-steps h3 { font-size: clamp(24px, 2.3vw, 32px); }

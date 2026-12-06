@@ -42,7 +42,7 @@ def page(path, title, body, active="", description="", scripts="", body_class=""
   <link rel="icon" href="/images/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,700;100,800;125,400;125,700;125,800&family=DM+Sans:wght@400;500;700&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,700;100,800;125,400;125,700;125,800&family=Archivo+Narrow:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body{f' class="{body_class}"' if body_class else ""}>

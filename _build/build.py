@@ -209,10 +209,6 @@ page("/", "Whataboutisms", f"""    <section class="wai-hero">
       </div>
     </section>
 
-    <div class="ticker" aria-hidden="true">
-      <div>PR pros · Ad men · Journalists · Creatives · Marketers · and everything in-between · PR pros · Ad men · Journalists · Creatives · Marketers · and everything in-between ·&nbsp;</div>
-    </div>
-
     <section class="redbg friends-section">
       <div class="wrap">
         <div class="friends-grid">

@@ -11,7 +11,7 @@ OUT = Path(__file__).resolve().parent.parent / "public"
 NEWSLETTER = "https://www.sowhataboutisms.com/embed"
 EMAIL = "info@whataboutisms.org"
 
-NAV = [("Join us", "/join-us"), ("About", "/about"), ("Events", "/events"),
+NAV = [("Join us", "/join-us"), ("About", "/about"), ("Events", "/events"), ("Speakers", "/speakers"),
        ("Partner", "/partner"), ("Contact", "/contact"), ("Blog", "/blog"),
        ("Magazine", "https://www.sowhataboutisms.com/")]
 
@@ -594,4 +594,79 @@ page("/partner", "Partner with us | Whataboutisms", f"""    <section class="p-he
       var body = "Name: " + v("p-name") + NL + "Organisation: " + v("p-org") + NL + "Email: " + v("p-email") + NL + NL + "What we'd want to get out of it:" + NL + v("p-what") + NL;
       window.location.href = "mailto:info@whataboutisms.org?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     });
+  </script>""")
+
+# ---------------------------------------------------------------- SPEAKERS
+# From the Whataboutisms website design ("Voices index" board).
+# Each speaker: (photo or None, name, role, tag line, category, link or "").
+# Categories: spotlight, panellist, contributor, advisory.
+SPEAKERS = [
+    ("/images/speakers/siarah-khan.jpg", "Siarah Khan", "Trust &amp; Confidence Coach", "#WhatAboutOfficePolitics", "panellist", ""),
+    ("/images/speakers/fuad-busoir.jpg", "Fuad Busoir", "Junior Creative, Taylor Herring", "#WhatAboutOfficePolitics", "panellist", ""),
+    ("/images/speakers/nicole-walters.jpg", "Nicole Walters", "Influencer Account Manager", "#WhatAboutOfficePolitics", "panellist", ""),
+    ("/images/speakers/ose-ojigbede.jpg", "Ose Ojigbede", "Account Manager, MSL UK", "#WhatAboutTheJobMarket", "panellist", "/whataboutthejobmarket"),
+    "ANITA",
+    ("/images/speakers/spotlight-nov-2026.jpg", "Spotlight, Nov 2026", "Five minutes before the panel", "#WhatAboutOfficePolitics", "spotlight", ""),
+    ("/images/team/greg.jpg", "Greg Double", "Creative Director, Burson", "Advisory board", "advisory", ""),
+    ("/images/team/richard.png", "Richard Fogg", "Co-MD, The Hoffman Agency UK", "Advisory board", "advisory", ""),
+    "CTA",
+    ("/images/team/michael.jpg", "Michael Bartley", "Practice Director, Brands2Life", "Advisory board", "advisory", ""),
+    ("/images/team/shanice.jpg", "Shanice Mears", "Co-Founder, The Elephant Room", "Advisory board", "advisory", ""),
+    "MORE",
+]
+
+
+def speaker_card(sp):
+    if sp == "ANITA":
+        return """          <div class="sp-card sp-dark" data-cat="spotlight"><p class="p-eb green">Spotlight</p><div><h3>Anita Paradzayi</h3><p class="sp-role-dark">Communications Professional, Edelman Smithfield</p><p class="sp-tag-dark">#WhatAboutOfficePolitics</p></div></div>"""
+    if sp == "CTA":
+        return """          <div class="sp-card sp-green" data-cat="always"><p class="p-eb">Your turn</p><div><h3>Fancy doing this?</h3><p>Most Spotlight speakers had never spoken at an industry event before.</p><a href="/#ask">Pitch your five minutes →</a></div></div>"""
+    if sp == "MORE":
+        return """          <div class="sp-card sp-more" data-cat="all-only"><p>+ 42 more<br>across nine questions</p></div>"""
+    img, name, role, tag, cat, link = sp
+    inner = f"""<img src="{img}" alt="{name}" loading="lazy" class="sp-pic"><p class="sp-name">{name}</p><p class="sp-role">{role}</p><p class="sp-tag">{tag}</p>"""
+    return (f"""          <a class="sp-person" href="{link}" data-cat="{cat}">{inner}</a>""" if link
+            else f"""          <div class="sp-person" data-cat="{cat}">{inner}</div>""")
+
+
+speakers_html = "\n".join(speaker_card(sp) for sp in SPEAKERS)
+
+page("/speakers", "Speakers | Whataboutisms", f"""    <section class="sp-intro">
+      <div class="wrap p-wrap">
+        <p class="p-eb dkgreen">Voices</p>
+        <h1>Fifty-odd people have stood up at a Whataboutisms event. These are them.</h1>
+        <p class="sp-lead">Some were three months into their first job. Some run agencies. We put them on the same stage on purpose, and we think that's the whole trick.</p>
+        <div class="sp-filters" role="group" aria-label="Filter speakers">
+          <button class="sp-pill active" data-filter="all" type="button">All</button>
+          <button class="sp-pill" data-filter="spotlight" type="button">Spotlight speakers</button>
+          <button class="sp-pill" data-filter="panellist" type="button">Panellists</button>
+          <button class="sp-pill" data-filter="contributor" type="button">Contributors</button>
+          <button class="sp-pill" data-filter="advisory" type="button">Advisory board</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sp-grid-section">
+      <div class="wrap p-wrap sp-grid" id="sp-grid">
+{speakers_html}
+      </div>
+    </section>""", active="/speakers", description="Fifty-odd people have stood up at a Whataboutisms event. Meet them.",
+     scripts="""  <script>
+    // Filter buttons: show only speakers in the chosen group.
+    (function () {
+      var pills = document.querySelectorAll(".sp-pill");
+      var cards = document.querySelectorAll("#sp-grid > [data-cat]");
+      pills.forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          var f = pill.getAttribute("data-filter");
+          pills.forEach(function (p) { p.classList.toggle("active", p === pill); });
+          cards.forEach(function (c) {
+            var cat = c.getAttribute("data-cat");
+            var show = f === "all" || cat === "always" || cat === f;
+            if (cat === "all-only") show = f === "all";
+            c.hidden = !show;
+          });
+        });
+      });
+    })();
   </script>""")

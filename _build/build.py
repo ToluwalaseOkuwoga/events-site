@@ -12,7 +12,7 @@ NEWSLETTER = "https://www.sowhataboutisms.com/embed"
 EMAIL = "info@whataboutisms.org"
 
 NAV = [("Join us", "/join-us"), ("About", "/about"), ("Events", "/events"),
-       ("Contact", "/contact"), ("Blog", "/blog"),
+       ("Partner", "/partner"), ("Contact", "/contact"), ("Blog", "/blog"),
        ("Magazine", "https://www.sowhataboutisms.com/")]
 
 
@@ -485,3 +485,113 @@ page("/blog", "Blog | Whataboutisms", f"""    <section class="light">
         <p style="margin-top:50px" class="intro">For more stories on marketing, communications and culture, read <a href="https://www.sowhataboutisms.com/" target="_blank" rel="noopener"><b>SoWhat</b></a>, our magazine.</p>
       </div>
     </section>""", active="/blog", description="News and reflections from the Whataboutisms team.")
+
+# ---------------------------------------------------------------- PARTNER
+# From the Whataboutisms website design ("Partner page" board), without "How to get involved".
+WHATS_IN = [("Reach emerging talent first", "Build relationships with the people who'll shape this industry, before everyone else does."),
+            ("Demonstrate industry leadership", "Put your organisation at the centre of the conversations the industry is actually having."),
+            ("Build your reputation", "Show a real commitment to opening up opportunities and backing new voices."),
+            ("Share your expertise", "Give your team a platform to speak, mentor, participate and exchange ideas."),
+            ("Create relationships that last", "Meet people and develop networks that continue well beyond the event itself.")]
+whats_in_html = "\n".join(f"""          <div class="p-row"><p class="p-num">{i:02d}</p><div><h3>{t}</h3><p>{d}</p></div></div>""" for i, (t, d) in enumerate(WHATS_IN, 1))
+ARROW_R = '<svg width="72" height="26" viewBox="0 0 72 26" aria-hidden="true"><path d="M0 13h58M46 3l12 10-12 10" stroke="#00A85E" stroke-width="3" fill="none"></path></svg>'
+ARROW_L = '<svg width="72" height="26" viewBox="0 0 72 26" aria-hidden="true"><path d="M72 13H14M26 3L14 13l12 10" stroke="#00A85E" stroke-width="3" fill="none"></path></svg>'
+
+page("/partner", "Partner with us | Whataboutisms", f"""    <section class="p-hero">
+      <img class="p-glow" src="/images/hero-glow.png" alt="">
+      <div class="wrap p-wrap">
+        <p class="p-eb green">Partner with us</p>
+        <h1>You can tell us the next generation matters. Or you can hand them a microphone.</h1>
+        <p class="p-lead">Whataboutisms works with agencies, in-house teams, industry bodies, universities and venues to build the rooms where emerging communicators actually get heard.</p>
+        <div class="p-actions">
+          <a href="#enquire" class="wai-btn wai-btn-green">Start a conversation</a>
+          <a href="#enquire" class="wai-btn wai-btn-outline">Download the prospectus</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="p-stats">
+      <div class="wrap p-wrap p-stat-grid">
+        <div class="p-stat"><b>9</b><span>events delivered</span></div>
+        <div class="p-stat"><b>50+</b><span>given a platform</span></div>
+        <div class="p-stat"><b>400+</b><span>attendees</span></div>
+        <div class="p-stat"><b>11+</b><span>partner organisations</span></div>
+      </div>
+    </section>
+
+    <section class="p-cream">
+      <div class="wrap p-wrap">
+        <p class="p-eb dkgreen">Who you'd be reaching</p>
+        <h2>Two groups who need each other.</h2>
+        <div class="p-groups">
+          <div class="p-card">
+            <p class="p-eb dkgreen">Our primary audience</p>
+            <h3>Emerging communicators</h3>
+            <p>Fewer than four years' experience across marketing, media, communications and creative roles: students, interns, apprentices, trainees and junior executives.</p>
+            <p><strong>They gain:</strong> access, visibility, relationships and the confidence to contribute.</p>
+          </div>
+          <div class="p-both">{ARROW_R}<p class="p-eb dkgreen">Both ways</p>{ARROW_L}</div>
+          <div class="p-card">
+            <p class="p-eb dkgreen">Our partners</p>
+            <h3>Established professionals</h3>
+            <p>Agencies, in-house teams, industry bodies and universities who want an active role in developing the next generation.</p>
+            <p><strong>They gain:</strong> fresh perspective, early sight of new talent and a genuine read on how the next generation thinks.</p>
+          </div>
+        </div>
+        <p class="p-note">Emerging communicators aren't simply future leaders waiting their turn. They're closer to changing cultural behaviours, new platforms and the expectations of younger audiences than almost anyone in your senior team — which is exactly what you're trying to understand.</p>
+      </div>
+    </section>
+
+    <section class="p-white">
+      <div class="wrap p-wrap">
+        <p class="p-eb dkgreen">The value to you</p>
+        <h2>What's in it for you?</h2>
+        <div class="p-rows">
+{whats_in_html}
+        </div>
+      </div>
+    </section>
+
+    <section class="p-green">
+      <div class="wrap p-wrap">
+        <p class="p-eb">How it starts</p>
+        <h2>Partnering with Whataboutisms is not a logo on a slide.</h2>
+        <div class="p-steps">
+          <div><p class="p-step-num">1</p><h3>Tell us what matters to you</h3><p>What conversations does your organisation want to be part of?</p></div>
+          <div><p class="p-step-num">2</p><h3>We shape an idea together</h3><p>We find where your interests and our purpose genuinely intersect — not a template.</p></div>
+          <div><p class="p-step-num">3</p><h3>We keep building</h3><p>The best partnerships are a foundation for what comes next, not a one-off.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="p-enquire" id="enquire">
+      <div class="wrap p-wrap p-enquire-grid">
+        <div>
+          <h2>Start a conversation.</h2>
+          <p class="p-enquire-text">Four fields. No budget dropdown, no phone number, no “how did you hear about us”. We'll come back to you within two working days.</p>
+          <p class="p-enquire-email"><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+        </div>
+        <form class="p-form" id="partner-form">
+          <label for="p-name">Your name</label>
+          <input id="p-name" type="text" required>
+          <label for="p-org">Organisation</label>
+          <input id="p-org" type="text">
+          <label for="p-email">Email</label>
+          <input id="p-email" type="email" required>
+          <label for="p-what">What would you want to get out of it?</label>
+          <textarea id="p-what" rows="4"></textarea>
+          <button type="submit" class="wai-btn wai-btn-green">Send it</button>
+        </form>
+      </div>
+    </section>""", active="/partner", body_class="home", description="Partner with Whataboutisms: build the rooms where emerging communicators actually get heard.",
+     scripts="""  <script>
+    // Opens the visitor's email app with their enquiry addressed to Whataboutisms.
+    document.getElementById("partner-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = function (id) { return document.getElementById(id).value.trim(); };
+      var NL = String.fromCharCode(10);
+      var subject = "Partnership enquiry" + (v("p-org") ? " from " + v("p-org") : "");
+      var body = "Name: " + v("p-name") + NL + "Organisation: " + v("p-org") + NL + "Email: " + v("p-email") + NL + NL + "What we'd want to get out of it:" + NL + v("p-what") + NL;
+      window.location.href = "mailto:info@whataboutisms.org?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    });
+  </script>""")

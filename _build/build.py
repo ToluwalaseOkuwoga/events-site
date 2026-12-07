@@ -188,7 +188,7 @@ page("/", "Whataboutisms", f"""    <section class="wai-hero">
       <img class="wai-hero-glow" src="/images/hero-glow.png" alt="">
       <div class="wrap wai-hero-inner">
         <h1 class="wai-hero-title">what about<br><span class="wai-word" id="wai-word">IMC</span>?</h1>
-        <p class="wai-hero-lead">A platform for emerging communicators — and the questions the industry keeps not asking.</p>
+        <p class="wai-hero-lead">Whataboutisms is a platform for emerging communicators, and the questions the industry needs to ask</p>
         <div class="wai-hero-actions">
           <a href="/events" class="wai-btn wai-btn-green">What's on next</a>
           <a href="#ask" class="wai-btn wai-btn-outline">Take the mic</a>
@@ -203,9 +203,10 @@ page("/", "Whataboutisms", f"""    <section class="wai-hero">
         <h2 class="big-title">New ideas, real impact</h2>
         <p class="intro">Since July 2024, we've partnered with agencies and in-house teams to amplify the voices of emerging communicators, including junior professionals and students, to share opinions on issues they truly care about</p>
         <div class="stats">
-          <div class="stat"><b>7</b><span>Events</span></div>
-          <div class="stat"><b>29+</b><span>Speakers</span></div>
-          <div class="stat"><b>11+</b><span>Supporting organisations</span></div>
+          <div class="stat"><b>9</b><span>Events delivered</span></div>
+          <div class="stat"><b>50+</b><span>Given a platform</span></div>
+          <div class="stat"><b>400+</b><span>Attendees</span></div>
+          <div class="stat"><b>11+</b><span>Partner organisations</span></div>
         </div>
       </div>
     </section>
@@ -231,14 +232,6 @@ page("/", "Whataboutisms", f"""    <section class="wai-hero">
         <label for="ask-email" class="sr-only">Your email (optional)</label>
         <input id="ask-email" class="ask-email" name="email" type="email" placeholder="your email (optional)">
         <p class="ask-note">Optional: your email, if you want to know when we tackle it.</p>
-      </div>
-    </section>
-
-    <section class="redbg newsletter">
-      <div class="wrap">
-        <h2>Newsletter</h2>
-        <p>Sign up with your email address to receive news and updates</p>
-        {signup_form("on-red")}
       </div>
     </section>""", active="/", body_class="home", scripts="""  <script>
     // Rotates the word in "what about ___?" every 2.4 seconds.

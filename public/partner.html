@@ -19,7 +19,6 @@
         <a href="/about">About</a>
         <a href="/events">Events</a>
         <a href="/partner" class="active">Partner</a>
-        <a href="/speakers">Speakers</a>
         <a href="/blog">Blog</a>
         <a href="/join-us">Join us</a>
       </nav>
@@ -102,7 +101,6 @@
       <div class="wrap p-wrap p-enquire-grid">
         <div>
           <h2>Start a conversation.</h2>
-          <p class="p-enquire-text">Four fields. No budget dropdown, no phone number, no “how did you hear about us”. We'll come back to you within two working days.</p>
           <p class="p-enquire-email"><a href="mailto:info@whataboutisms.org">info@whataboutisms.org</a></p>
         </div>
         <form class="p-form" id="partner-form">
@@ -112,7 +110,7 @@
           <input id="p-org" type="text">
           <label for="p-email">Email</label>
           <input id="p-email" type="email" required>
-          <label for="p-what">What would you want to get out of it?</label>
+          <label for="p-what">Message</label>
           <textarea id="p-what" rows="4"></textarea>
           <button type="submit" class="wai-btn wai-btn-green">Send it</button>
         </form>
@@ -162,7 +160,7 @@
       var v = function (id) { return document.getElementById(id).value.trim(); };
       var NL = String.fromCharCode(10);
       var subject = "Partnership enquiry" + (v("p-org") ? " from " + v("p-org") : "");
-      var body = "Name: " + v("p-name") + NL + "Organisation: " + v("p-org") + NL + "Email: " + v("p-email") + NL + NL + "What we'd want to get out of it:" + NL + v("p-what") + NL;
+      var body = "Name: " + v("p-name") + NL + "Organisation: " + v("p-org") + NL + "Email: " + v("p-email") + NL + NL + "Message:" + NL + v("p-what") + NL;
       window.location.href = "mailto:info@whataboutisms.org?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     });
   </script>

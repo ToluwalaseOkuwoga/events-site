@@ -12,7 +12,7 @@ NEWSLETTER = "https://www.sowhataboutisms.com/embed"
 EMAIL = "info@whataboutisms.org"
 
 NAV = [("About", "/about"), ("Events", "/events"), ("Partner", "/partner"),
-       ("Speakers", "/speakers"), ("Blog", "/blog"), ("Join us", "/join-us")]
+       ("Blog", "/blog"), ("Join us", "/join-us")]
 
 
 def signup_form(extra_class=""):
@@ -616,7 +616,6 @@ page("/partner", "Partner with us | Whataboutisms", f"""    <section class="p-he
       <div class="wrap p-wrap p-enquire-grid">
         <div>
           <h2>Start a conversation.</h2>
-          <p class="p-enquire-text">Four fields. No budget dropdown, no phone number, no “how did you hear about us”. We'll come back to you within two working days.</p>
           <p class="p-enquire-email"><a href="mailto:{EMAIL}">{EMAIL}</a></p>
         </div>
         <form class="p-form" id="partner-form">
@@ -626,7 +625,7 @@ page("/partner", "Partner with us | Whataboutisms", f"""    <section class="p-he
           <input id="p-org" type="text">
           <label for="p-email">Email</label>
           <input id="p-email" type="email" required>
-          <label for="p-what">What would you want to get out of it?</label>
+          <label for="p-what">Message</label>
           <textarea id="p-what" rows="4"></textarea>
           <button type="submit" class="wai-btn wai-btn-green">Send it</button>
         </form>
@@ -639,7 +638,7 @@ page("/partner", "Partner with us | Whataboutisms", f"""    <section class="p-he
       var v = function (id) { return document.getElementById(id).value.trim(); };
       var NL = String.fromCharCode(10);
       var subject = "Partnership enquiry" + (v("p-org") ? " from " + v("p-org") : "");
-      var body = "Name: " + v("p-name") + NL + "Organisation: " + v("p-org") + NL + "Email: " + v("p-email") + NL + NL + "What we'd want to get out of it:" + NL + v("p-what") + NL;
+      var body = "Name: " + v("p-name") + NL + "Organisation: " + v("p-org") + NL + "Email: " + v("p-email") + NL + NL + "Message:" + NL + v("p-what") + NL;
       window.location.href = "mailto:info@whataboutisms.org?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     });
   </script>""")

@@ -592,3 +592,7 @@ a.sp-person:hover .sp-name { text-decoration: underline; }
 .form-status.is-error { color: #FF6B5B; }
 .ju-form ~ .form-status, .p-form ~ .form-status { color: #0a7a4b; }
 .p-enquire .form-status { color: #0BFF94; }
+/* No lonely last words: balance short intro lines, avoid one-word last lines elsewhere */
+.wai-hero-lead, .p-lead, .ask-lead { text-wrap: balance; }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }

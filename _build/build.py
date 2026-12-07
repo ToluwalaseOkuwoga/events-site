@@ -589,7 +589,6 @@ page("/partner", "Partner with us | Whataboutisms", f"""    <section class="p-he
             <p><strong>They gain:</strong> fresh perspective, early sight of new talent and a genuine read on how the next generation thinks.</p>
           </div>
         </div>
-        <p class="p-note">Emerging communicators aren't simply future leaders waiting their turn. They're closer to changing cultural behaviours, new platforms and the expectations of younger audiences than almost anyone in your senior team — which is exactly what you're trying to understand.</p>
       </div>
     </section>
 

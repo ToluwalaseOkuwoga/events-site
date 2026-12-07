@@ -262,7 +262,7 @@ page("/", "Whataboutisms", f"""    <section class="wai-hero">
 
 # ---------------------------------------------------------------- ABOUT
 TEAM = [("eyimofe.png", "Eyimofe Okuwoga", "Founder"),
-        (None, "Salma Ali", "Partnerships"),
+        ("salma.jpg", "Salma Ali", "Partnerships"),
         ("tofunmi.png", "Tofunmi Akinde", "Online and social"),
         ("patrick.png", "Patrick Cooney", "Marketing")]
 

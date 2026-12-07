@@ -596,3 +596,4 @@ a.sp-person:hover .sp-name { text-decoration: underline; }
 .wai-hero-lead, .p-lead, .ask-lead { text-wrap: balance; }
 h1, h2, h3 { text-wrap: balance; }
 p, li { text-wrap: pretty; }
+.wai-hero-lead { max-width: 27em; } /* sized to the text so it always fits in two balanced lines on a laptop */

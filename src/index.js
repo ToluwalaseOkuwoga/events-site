@@ -5,7 +5,7 @@
 // COMING_SOON = false -> everyone sees the full site.
 //
 // To launch the full site on whataboutisms.org, change true to false below.
-const COMING_SOON = true;
+const COMING_SOON = false;
 
 // Files the holding page itself needs (its styles, logo and pictures).
 const ALWAYS_ALLOWED = ["/style.css", "/images/", "/favicon"];

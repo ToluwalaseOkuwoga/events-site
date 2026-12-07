@@ -37,7 +37,7 @@
   function setUpCarousel() {
     const track = document.getElementById("past");
     if (!track) return;
-    const step = () => (track.querySelector(".past-card")?.getBoundingClientRect().width || 300) + 32;
+    const step = () => (track.querySelector(".past-card")?.getBoundingClientRect().width || 300) + (parseFloat(getComputedStyle(track).columnGap) || 0);
     document.querySelector(".carousel-btn.prev")?.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
     document.querySelector(".carousel-btn.next")?.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
   }

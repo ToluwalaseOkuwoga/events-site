@@ -562,3 +562,5 @@ a.sp-person:hover .sp-name { text-decoration: underline; }
 /* Join us: Wai & Friends body text in the site's normal text font */
 .ju-welcome p, .ju-welcome li { font-family: "Poppins", sans-serif; font-stretch: normal; font-weight: 400; }
 .p-card h3 { font-size: clamp(30px, 2.8vw, 42px); }
+.p-card { container-type: inline-size; }
+.p-card h3 { overflow-wrap: normal; font-size: min(clamp(30px, 2.8vw, 42px), 9.3cqi); }

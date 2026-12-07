@@ -77,7 +77,7 @@ def page(path, title, body, active="", description="", scripts="", body_class=""
         </div>
         <div class="footer-col">
           <h4>CONTACT US</h4>
-          <a href="/join-us">GET INVOLVED</a>
+          <a href="mailto:{EMAIL}">GET INVOLVED</a>
         </div>
         <div class="footer-col">
           <h4>CONNECT</h4>
@@ -192,9 +192,8 @@ page("/", "Whataboutisms", f"""    <section class="wai-hero">
         <p class="wai-hero-lead">Whataboutisms is a platform for emerging communicators, and the questions the industry needs to ask</p>
         <div class="wai-hero-actions">
           <a href="/events" class="wai-btn wai-btn-green">What's on next</a>
-          <a href="#ask" class="wai-btn wai-btn-outline">Take the mic</a>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLScSdCRpPosnh3us3HCdiN7HjkOE65L5J93ZZ-u3DrrkjHGkWQ/viewform" target="_blank" rel="noopener" class="wai-btn wai-btn-outline">Take the mic</a>
         </div>
-        <p class="wai-hero-note">Next room opens 12 February at Burson, London.</p>
       </div>
     </section>
 

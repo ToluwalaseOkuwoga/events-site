@@ -1,3 +1,4 @@
+import re
 """Builds the Whataboutisms site pages into ../public.
 
 Every page shares the same header and footer, defined once below.
@@ -430,7 +431,7 @@ def recap(path, title, meta, img, paras, extra=""):
     page(path, f"{title} | Whataboutisms", f"""    <section class="article light">
       <div class="wrap narrow">
         <a class="back" href="/events">← Back to all events</a>
-        <h1>{title}</h1>
+        <h1>{re.sub(r"(?<=[a-z])(?=[A-Z])", "<wbr>", title)}</h1>
         <p class="meta">{meta}</p>
         <img class="cover" src="/images/events/{img}" alt="{title}">
 {body}

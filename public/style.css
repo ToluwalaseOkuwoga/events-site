@@ -578,3 +578,7 @@ a.sp-person:hover .sp-name { text-decoration: underline; }
   .past-card { flex-basis: calc(100vw - 56px); scroll-snap-stop: always; }
   .carousel-btn { top: calc((100vw - 56px) * 477 / 713 / 2); }
 }
+@media (max-width: 820px) {
+  .p-hero h1, .p-cream h2, .p-white h2, .p-green h2, .p-enquire h2, .sp-intro h1 { font-size: min(8vw, 40px); overflow-wrap: normal; }
+  .article h1 { overflow-wrap: normal; }
+}

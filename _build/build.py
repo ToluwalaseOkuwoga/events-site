@@ -41,6 +41,13 @@ def page(path, title, body, active="", description="", scripts="", body_class=""
   <title>{title}</title>
   <meta name="description" content="{desc}">
   <link rel="icon" href="/images/logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Whataboutisms">
+  <meta property="og:title" content="{title}">
+  <meta property="og:description" content="{desc}">
+  <meta property="og:url" content="https://whataboutisms.org{path if path != '/' else ''}">
+  <meta property="og:image" content="https://whataboutisms.org/images/about-hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,700;100,800;125,400;125,700;125,800&family=Archivo+Narrow:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -719,3 +726,20 @@ page("/speakers", "Speakers | Whataboutisms", f"""    <section class="sp-intro">
       });
     })();
   </script>""")
+
+
+# ---------------------------------------------------------------- 404, ROBOTS, SITEMAP
+page("/404", "Page not found | Whataboutisms", """    <section class="article light">
+      <div class="wrap narrow" style="padding:80px 0 120px">
+        <h1>what about this page?</h1>
+        <p>We couldn't find it. It may have moved when we rebuilt the site.</p>
+        <p style="margin-top:28px"><a class="btn dark" href="/">Go to the home page</a> &nbsp; <a class="btn dark" href="/events">See our events</a></p>
+      </div>
+    </section>""")
+
+SITEMAP_PATHS = ["/", "/about", "/events", "/partner", "/blog", "/join-us",
+                 "/whataboutaievent", "/what-about-newspapers", "/whataboutdei", "/whataboutimc", "/whataboutthejobmarket",
+                 "/blog/prca-whataboutisms-cpd-partnership", "/blog/the-why-of-wai-reflecting-on-one-year-of-whataboutisms"]
+(OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>https://whataboutisms.org{p}</loc></url>\n" for p in SITEMAP_PATHS) + "</urlset>\n", encoding="utf-8")
+(OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://whataboutisms.org/sitemap.xml\n", encoding="utf-8")

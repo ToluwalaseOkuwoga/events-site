@@ -78,6 +78,7 @@
         <h2 class="ask-title">what about <span class="ask-blank" aria-hidden="true"></span>?</h2>
         <p class="ask-lead">Finish the sentence. If enough people ask the same thing, it becomes an event.</p>
         <form class="ask-form" id="ask-form">
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label for="ask-q" class="sr-only">Your question</label>
           <input id="ask-q" name="question" type="text" placeholder="your question" required maxlength="200">
           <label for="ask-email" class="sr-only">Your email (optional)</label>
@@ -124,6 +125,7 @@
   </footer>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
   <script src="/embeds.js"></script>
+  <script src="/forms.js"></script>
   <script>
     // Rotates the word in "what about ___?" every 2.4 seconds.
     (function () {
@@ -136,16 +138,14 @@
       }, 2400);
     })();
 
-    // "Finish the sentence": opens the visitor's email app with their question addressed to Whataboutisms.
+    // "Finish the sentence": sends the question straight to info@whataboutisms.org.
     document.getElementById("ask-form").addEventListener("submit", function (e) {
       e.preventDefault();
-      var q = document.getElementById("ask-q").value.trim();
+      var q = document.getElementById("ask-q").value.trim().replace(/[?]+$/, "");
       var em = document.getElementById("ask-email").value.trim();
       if (!q) return;
-      var subject = "What about " + q.replace(/[?]+$/, "") + "?";
-      var NL = String.fromCharCode(10);
-      var body = "My question for Whataboutisms:" + NL + NL + "What about " + q.replace(/[?]+$/, "") + "?" + NL + (em ? NL + "Let me know when you tackle it: " + em + NL : "");
-      window.location.href = "mailto:info@whataboutisms.org?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      waiSend(e.target, "What about " + q + "?", { "Question": "What about " + q + "?", "Email (optional)": em }, em,
+        "Got it. If enough people ask, it becomes an event.");
     });
   </script>
 </body>

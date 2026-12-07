@@ -31,6 +31,7 @@
         <h1 class="ju-title">Want to join the WAI community?</h1>
         <div class="ju-grid">
           <form class="ju-form" id="join-form">
+            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
             <p class="ju-label">Name</p>
             <div class="ju-two">
               <label>First Name <em>(required)</em><input type="text" name="first" required></label>
@@ -132,17 +133,19 @@
   </footer>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
   <script src="/embeds.js"></script>
+  <script src="/forms.js"></script>
   <script>
-    // Sends the sign-up to info@whataboutisms.org through the visitor's email app.
+    // Sends the sign-up straight to info@whataboutisms.org.
     document.getElementById("join-form").addEventListener("submit", function (e) {
       e.preventDefault();
-      var f = e.target, NL = String.fromCharCode(10);
+      var f = e.target;
       var industries = Array.prototype.map.call(f.querySelectorAll('input[name="industry"]:checked'), function (x) { return x.value; }).join(", ");
       var years = (f.querySelector('input[name="years"]:checked') || {}).value || "";
       var name = f.first.value.trim() + " " + f.last.value.trim();
-      var body = "Name: " + name + NL + "Email: " + f.email.value.trim() + NL + "Phone (WhatsApp group): " + f.phone.value.trim() + NL +
-                 "Industry: " + industries + NL + "Role: " + f.role.value.trim() + NL + "Years of experience: " + years + NL;
-      window.location.href = "mailto:info@whataboutisms.org?subject=" + encodeURIComponent("Join Wai & Friends: " + name) + "&body=" + encodeURIComponent(body);
+      waiSend(f, "Join Wai & Friends: " + name, {
+        "Name": name, "Email": f.email.value.trim(), "Phone (WhatsApp group)": f.phone.value.trim(),
+        "Industry": industries, "Role": f.role.value.trim(), "Years of experience": years
+      }, f.email.value.trim(), "Thanks for joining Wai & Friends! We'll be in touch soon.");
     });
   </script>
 </body>

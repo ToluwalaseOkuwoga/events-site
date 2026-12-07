@@ -104,6 +104,7 @@
           <p class="p-enquire-email"><a href="mailto:info@whataboutisms.org">info@whataboutisms.org</a></p>
         </div>
         <form class="p-form" id="partner-form">
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label for="p-name">Your name</label>
           <input id="p-name" type="text" required>
           <label for="p-org">Organisation</label>
@@ -153,15 +154,15 @@
   </footer>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
   <script src="/embeds.js"></script>
+  <script src="/forms.js"></script>
   <script>
-    // Opens the visitor's email app with their enquiry addressed to Whataboutisms.
+    // Sends the enquiry straight to info@whataboutisms.org.
     document.getElementById("partner-form").addEventListener("submit", function (e) {
       e.preventDefault();
       var v = function (id) { return document.getElementById(id).value.trim(); };
-      var NL = String.fromCharCode(10);
-      var subject = "Partnership enquiry" + (v("p-org") ? " from " + v("p-org") : "");
-      var body = "Name: " + v("p-name") + NL + "Organisation: " + v("p-org") + NL + "Email: " + v("p-email") + NL + NL + "Message:" + NL + v("p-what") + NL;
-      window.location.href = "mailto:info@whataboutisms.org?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      waiSend(e.target, "Partnership enquiry" + (v("p-org") ? " from " + v("p-org") : ""), {
+        "Name": v("p-name"), "Organisation": v("p-org"), "Email": v("p-email"), "Message": v("p-what")
+      }, v("p-email"), "Thanks! Your message is with the Whataboutisms team. We'll reply soon.");
     });
   </script>
 </body>

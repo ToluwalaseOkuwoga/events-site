@@ -226,6 +226,7 @@ page("/", "Whataboutisms", f"""    <section class="wai-hero">
         <h2 class="ask-title">what about <span class="ask-blank" aria-hidden="true"></span>?</h2>
         <p class="ask-lead">Finish the sentence. If enough people ask the same thing, it becomes an event.</p>
         <form class="ask-form" id="ask-form">
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label for="ask-q" class="sr-only">Your question</label>
           <input id="ask-q" name="question" type="text" placeholder="your question" required maxlength="200">
           <label for="ask-email" class="sr-only">Your email (optional)</label>
@@ -234,7 +235,8 @@ page("/", "Whataboutisms", f"""    <section class="wai-hero">
         </form>
         <p class="ask-note">Optional: your email, if you want to know when we tackle it.</p>
       </div>
-    </section>""", active="/", body_class="home", scripts="""  <script>
+    </section>""", active="/", body_class="home", scripts="""  <script src="/forms.js"></script>
+  <script>
     // Rotates the word in "what about ___?" every 2.4 seconds.
     (function () {
       var words = ["IMC", "introverts", "the job market", "AI", "newspapers", "office politics"];
@@ -246,16 +248,14 @@ page("/", "Whataboutisms", f"""    <section class="wai-hero">
       }, 2400);
     })();
 
-    // "Finish the sentence": opens the visitor's email app with their question addressed to Whataboutisms.
+    // "Finish the sentence": sends the question straight to info@whataboutisms.org.
     document.getElementById("ask-form").addEventListener("submit", function (e) {
       e.preventDefault();
-      var q = document.getElementById("ask-q").value.trim();
+      var q = document.getElementById("ask-q").value.trim().replace(/[?]+$/, "");
       var em = document.getElementById("ask-email").value.trim();
       if (!q) return;
-      var subject = "What about " + q.replace(/[?]+$/, "") + "?";
-      var NL = String.fromCharCode(10);
-      var body = "My question for Whataboutisms:" + NL + NL + "What about " + q.replace(/[?]+$/, "") + "?" + NL + (em ? NL + "Let me know when you tackle it: " + em + NL : "");
-      window.location.href = "mailto:info@whataboutisms.org?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      waiSend(e.target, "What about " + q + "?", { "Question": "What about " + q + "?", "Email (optional)": em }, em,
+        "Got it. If enough people ask, it becomes an event.");
     });
   </script>""")
 
@@ -333,6 +333,7 @@ page("/join-us", "Join us | Whataboutisms", f"""    <section class="ju">
         <h1 class="ju-title">Want to join the WAI community?</h1>
         <div class="ju-grid">
           <form class="ju-form" id="join-form">
+            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
             <p class="ju-label">Name</p>
             <div class="ju-two">
               <label>First Name <em>(required)</em><input type="text" name="first" required></label>
@@ -397,17 +398,19 @@ page("/join-us", "Join us | Whataboutisms", f"""    <section class="ju">
         </div>
       </div>
     </section>""", active="/join-us", description="Join Wai & Friends, the Whataboutisms community for emerging communicators.",
-     scripts="""  <script>
-    // Sends the sign-up to info@whataboutisms.org through the visitor's email app.
+     scripts="""  <script src="/forms.js"></script>
+  <script>
+    // Sends the sign-up straight to info@whataboutisms.org.
     document.getElementById("join-form").addEventListener("submit", function (e) {
       e.preventDefault();
-      var f = e.target, NL = String.fromCharCode(10);
+      var f = e.target;
       var industries = Array.prototype.map.call(f.querySelectorAll('input[name="industry"]:checked'), function (x) { return x.value; }).join(", ");
       var years = (f.querySelector('input[name="years"]:checked') || {}).value || "";
       var name = f.first.value.trim() + " " + f.last.value.trim();
-      var body = "Name: " + name + NL + "Email: " + f.email.value.trim() + NL + "Phone (WhatsApp group): " + f.phone.value.trim() + NL +
-                 "Industry: " + industries + NL + "Role: " + f.role.value.trim() + NL + "Years of experience: " + years + NL;
-      window.location.href = "mailto:info@whataboutisms.org?subject=" + encodeURIComponent("Join Wai & Friends: " + name) + "&body=" + encodeURIComponent(body);
+      waiSend(f, "Join Wai & Friends: " + name, {
+        "Name": name, "Email": f.email.value.trim(), "Phone (WhatsApp group)": f.phone.value.trim(),
+        "Industry": industries, "Role": f.role.value.trim(), "Years of experience": years
+      }, f.email.value.trim(), "Thanks for joining Wai & Friends! We'll be in touch soon.");
     });
   </script>""")
 
@@ -620,6 +623,7 @@ page("/partner", "Partner with us | Whataboutisms", f"""    <section class="p-he
           <p class="p-enquire-email"><a href="mailto:{EMAIL}">{EMAIL}</a></p>
         </div>
         <form class="p-form" id="partner-form">
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label for="p-name">Your name</label>
           <input id="p-name" type="text" required>
           <label for="p-org">Organisation</label>
@@ -632,15 +636,15 @@ page("/partner", "Partner with us | Whataboutisms", f"""    <section class="p-he
         </form>
       </div>
     </section>""", active="/partner", body_class="home", description="Partner with Whataboutisms: build the rooms where emerging communicators actually get heard.",
-     scripts="""  <script>
-    // Opens the visitor's email app with their enquiry addressed to Whataboutisms.
+     scripts="""  <script src="/forms.js"></script>
+  <script>
+    // Sends the enquiry straight to info@whataboutisms.org.
     document.getElementById("partner-form").addEventListener("submit", function (e) {
       e.preventDefault();
       var v = function (id) { return document.getElementById(id).value.trim(); };
-      var NL = String.fromCharCode(10);
-      var subject = "Partnership enquiry" + (v("p-org") ? " from " + v("p-org") : "");
-      var body = "Name: " + v("p-name") + NL + "Organisation: " + v("p-org") + NL + "Email: " + v("p-email") + NL + NL + "Message:" + NL + v("p-what") + NL;
-      window.location.href = "mailto:info@whataboutisms.org?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      waiSend(e.target, "Partnership enquiry" + (v("p-org") ? " from " + v("p-org") : ""), {
+        "Name": v("p-name"), "Organisation": v("p-org"), "Email": v("p-email"), "Message": v("p-what")
+      }, v("p-email"), "Thanks! Your message is with the Whataboutisms team. We'll reply soon.");
     });
   </script>""")
 

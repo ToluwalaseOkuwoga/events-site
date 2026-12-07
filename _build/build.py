@@ -597,7 +597,6 @@ page("/partner", "Partner with us | Whataboutisms", f"""    <section class="p-he
     <section class="p-white">
       <div class="wrap p-wrap">
         <p class="p-eb dkgreen">The value to you</p>
-        <h2>What's in it for you?</h2>
         <div class="p-rows">
 {whats_in_html}
         </div>

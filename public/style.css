@@ -600,3 +600,6 @@ p, li { text-wrap: pretty; }
 /* Home intro: on laptops, break after the comma so it reads as two clean lines */
 .wai-hero-lead { max-width: 32em; }
 @media (max-width: 899px) { br.wide-only { display: none; } .wai-hero-lead { max-width: 760px; } }
+/* Home headline: keep "?" glued to the rotating word, and no balancing while words change */
+.wai-hero-title { text-wrap: wrap; }
+.wai-qline { white-space: nowrap; }

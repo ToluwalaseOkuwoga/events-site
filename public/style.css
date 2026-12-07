@@ -597,3 +597,6 @@ a.sp-person:hover .sp-name { text-decoration: underline; }
 h1, h2, h3 { text-wrap: balance; }
 p, li { text-wrap: pretty; }
 .wai-hero-lead { max-width: 27em; } /* sized to the text so it always fits in two balanced lines on a laptop */
+/* Home intro: on laptops, break after the comma so it reads as two clean lines */
+.wai-hero-lead { max-width: 32em; }
+@media (max-width: 899px) { br.wide-only { display: none; } .wai-hero-lead { max-width: 760px; } }

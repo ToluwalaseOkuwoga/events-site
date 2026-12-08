@@ -40,13 +40,17 @@ def page(path, title, body, active="", description="", scripts="", body_class=""
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{title}</title>
   <meta name="description" content="{desc}">
-  <link rel="icon" href="/images/logo.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Whataboutisms">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{desc}">
   <meta property="og:url" content="https://whataboutisms.org{path if path != '/' else ''}">
-  <meta property="og:image" content="https://whataboutisms.org/images/about-hero.jpg">
+  <meta property="og:image" content="https://whataboutisms.org/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -130,7 +134,9 @@ def subscribe(heading="Would you like to stay in touch?",
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Whataboutisms | We'll be back soon</title>
   <meta name="robots" content="noindex">
-  <link rel="icon" href="/images/logo.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,400;125,800&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
